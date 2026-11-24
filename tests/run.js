@@ -480,7 +480,7 @@ t('擷取清單內的字串雜湊不衝突', () => {
 });
 [['data-QS', 0], ['data-SKILLS', 0], ['data-DOMAINS', 0], ['data-TAGS', 0], ['content-CHALLENGES', 0], ['content-NB_LESSONS', 0], ['content-NB_KINDS', 0], ['content-BUILD', 0], ['content-PARTS', 0],
   ['content-BUILD_LAB_CATS', 0], ['content-BUILD_LABS', 0],
-  ['content-INTERVIEW', 0], ['content-SEASON', 0], ['server', 0], ['page', 0], ['ui-app', 12], ['ui-modules', 2], ['ui-guide', 0], ['ui-extras', 0], ['ui-about', 0], ['ui-a11y', 0], ['ui-learn', 0], ['ui-lessons-a', 0], ['ui-lessons-b', 0], ['ui-lessons-c', 0], ['ui-iqimport', 5], ['ui-sim', 70], ['ui-arena3d', 0], ['ui-pathplan', 5], ['ui-control', 0], ['ui-taiwan', 0]].forEach(([a, allow]) => {
+  ['content-INTERVIEW', 0], ['content-SEASON', 0], ['server', 0], ['page', 0], ['ui-app', 12], ['ui-modules', 2], ['ui-guide', 0], ['ui-tour', 0], ['ui-workshop', 0], ['ui-compete-pro', 0], ['ui-extras', 0], ['ui-about', 0], ['ui-a11y', 0], ['ui-learn', 0], ['ui-lessons-a', 0], ['ui-lessons-b', 0], ['ui-lessons-c', 0], ['ui-iqimport', 5], ['ui-sim', 70], ['ui-arena3d', 0], ['ui-pathplan', 5], ['ui-control', 0], ['ui-taiwan', 0]].forEach(([a, allow]) => {
   t('英文翻譯齊全：' + a + (allow ? '（容許 ' + allow + ' 句中文積木字樣不翻）' : ''), () => { const m = missing(a); assert(m.length <= allow, '還有 ' + m.length + ' 句沒翻：' + m.slice(0, 3).join(' | ')); });
 });
 t('翻譯過的課文 HTML 標籤跟原文一致（不會把頁面弄壞）', () => {

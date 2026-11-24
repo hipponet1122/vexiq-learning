@@ -162,7 +162,7 @@ def _prune_fails(now: float):
         _fails.pop(next(iter(_fails)), None)
 
 
-def too_many(key: str) -> bool:
+def too_many(key: str, limit: int = FAIL_LIMIT) -> bool:
     q = _fails.get(key)
     if not q:
         return False
@@ -172,7 +172,7 @@ def too_many(key: str) -> bool:
     if not q:
         _fails.pop(key, None)
         return False
-    return len(q) >= FAIL_LIMIT
+    return len(q) >= limit
 
 
 def record_fail(key: str):
@@ -283,7 +283,8 @@ async def login(request: Request):
     name = str(d.get("name", "")).strip()
     pw = str(d.get("pw", ""))
     key = f"{client_ip(request)}|{name}"
-    if too_many(key):
+    acct_key = f"acct|{name}"
+    if too_many(key) or too_many(acct_key, 25):
         return err("嘗試太多次，請 10 分鐘後再試", 429)
     with db() as c:
         row = c.execute("SELECT * FROM users WHERE name=?", (name,)).fetchone()
@@ -294,6 +295,7 @@ async def login(request: Request):
         pbkdf2(pw, "00" * 16, 200000)  # 同樣花時間，避免猜出哪些名字存在
     if not ok:
         record_fail(key)
+        record_fail(acct_key)
         return err("名字或密碼不對", 401)
     resp = JSONResponse(pub_user(row))
     resp.set_cookie(
@@ -359,6 +361,26 @@ async def change_password(request: Request):
     return resp
 
 
+def trim_state(s):
+    if not isinstance(s, dict):
+        return None
+    raw = json.dumps(s, ensure_ascii=False)
+    if len(raw) < 95000:
+        return raw
+    # 自動精簡過舊的每日活動明細與錯題清單，避免默默丟棄進度
+    s = dict(s)
+    if isinstance(s.get("act"), dict) and len(s["act"]) > 21:
+        ks = sorted(s["act"].keys())[-21:]
+        s["act"] = {k: s["act"][k] for k in ks}
+    if isinstance(s.get("days"), dict) and len(s["days"]) > 180:
+        ks = sorted(s["days"].keys())[-180:]
+        s["days"] = {k: s["days"][k] for k in ks}
+    if isinstance(s.get("wrongPool"), list) and len(s["wrongPool"]) > 40:
+        s["wrongPool"] = s["wrongPool"][-40:]
+    raw = json.dumps(s, ensure_ascii=False)
+    return raw if len(raw) < 100000 else False
+
+
 def valid_state(s):
     return isinstance(s, dict) and len(json.dumps(s)) < 100000
 
@@ -374,6 +396,9 @@ async def post_answer(request: Request):
     if d is None:
         return err("格式錯誤")
     state = d.get("state")
+    state_json = trim_state(state) if state is not None else None
+    if state_json is False:
+        return err("進度資料過大（超過 100KB），請聯絡家長整理", 413)
     with _lock, db() as c:
         if d.get("qid"):
             c.execute(
@@ -391,8 +416,8 @@ async def post_answer(request: Request):
                     str(d.get("mode", ""))[:12],
                 ),
             )
-        if valid_state(state):
-            c.execute("UPDATE users SET state=? WHERE id=?", (json.dumps(state, ensure_ascii=False), u["id"]))
+        if isinstance(state_json, str):
+            c.execute("UPDATE users SET state=? WHERE id=?", (state_json, u["id"]))
     return {"ok": True}
 
 

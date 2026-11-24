@@ -836,6 +836,19 @@
       }
       syncCustomWorld(); stop();
     });
+    function loadGhost(cid) {
+      if (!cid) return null;
+      try { const g = JSON.parse(localStorage.getItem('vx_ghost_' + cid) || 'null'); return (g && Array.isArray(g.pts) && g.pts.length) ? g : null; } catch (e) { return null; }
+    }
+    function saveGhost(cid, secs, frames) {
+      if (!cid || !frames || !frames.length) return;
+      const step = Math.max(1, Math.ceil(frames.length / 40));
+      const pts = [];
+      for (let i = 0; i < frames.length; i += step) pts.push([Math.round(frames[i][0]), Math.round(frames[i][1]), Math.round(frames[i][2])]);
+      const last = frames[frames.length - 1];
+      pts.push([Math.round(last[0]), Math.round(last[1]), Math.round(last[2])]);
+      try { localStorage.setItem('vx_ghost_' + cid, JSON.stringify({ secs: Number(secs), step, pts })); } catch (e) { /* ignore */ }
+    }
     function drawWorld(fi) {
       const c = ctx2; c.clearRect(0, 0, canvas.width, canvas.height);
       c.fillStyle = '#fff'; c.fillRect(0, 0, canvas.width, canvas.height);
@@ -848,6 +861,21 @@
       if (world.goal) { c.font = Math.round(CELL * k * 0.55) + 'px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('🚩', world.goal.x * k, world.goal.y * k); c.strokeStyle = '#1f9d55'; c.setLineDash([4, 4]); c.beginPath(); c.arc(world.goal.x * k, world.goal.y * k, 100 * k, 0, 7); c.stroke(); c.setLineDash([]); }
       const frames = manualOn ? manualTrail : (result ? result.frames : [[world.start.x, world.start.y, world.start.th, '']]);
       const idx = manualOn ? frames.length - 1 : Math.max(0, Math.min(fi == null ? 0 : fi, frames.length - 1));
+      // 👻 最佳紀錄鬼影（Ghost Replay）
+      const ghost = (!manualOn && ch) ? loadGhost(ch.id) : null;
+      if (ghost && result) {
+        c.save();
+        c.strokeStyle = 'rgba(139, 92, 246, .42)'; c.lineWidth = 2; c.setLineDash([5, 5]); c.beginPath();
+        ghost.pts.forEach((p, i) => (i ? c.lineTo(p[0] * k, p[1] * k) : c.moveTo(p[0] * k, p[1] * k)));
+        c.stroke(); c.setLineDash([]);
+        const gi = Math.min(ghost.pts.length - 1, Math.floor(idx / (ghost.step || 1)));
+        const gf = ghost.pts[gi];
+        c.globalAlpha = 0.42;
+        c.translate(gf[0] * k, gf[1] * k); c.rotate((gf[2] * Math.PI) / 180);
+        c.fillStyle = '#a78bfa'; c.strokeStyle = '#6d28d9'; c.lineWidth = 2;
+        c.beginPath(); c.roundRect(-R * k, -78 * k, 2 * R * k, 156 * k, 8 * k); c.fill(); c.stroke();
+        c.restore();
+      }
       c.strokeStyle = '#0875e2'; c.lineWidth = 2.5; c.beginPath();
       for (let i = 0; i <= idx; i += (manualOn ? 1 : 2)) { const f = frames[i]; if (i === 0) c.moveTo(f[0] * k, f[1] * k); else c.lineTo(f[0] * k, f[1] * k); }
       c.stroke();
@@ -961,6 +989,15 @@
           if ((firstSim && (rec.fails || 0) >= 2) || (earnedStars >= 3 && prevStars < 3)) rec.gritT = Date.now(); // 週報「克服卡關亮點」只列本週新達成的
         }
         rec.sim = true;
+        const prevGhost = loadGhost(ch.id);
+        let ghostNote = '';
+        if (!prevGhost || Number(j.secs) < prevGhost.secs) {
+          saveGhost(ch.id, j.secs, result.frames);
+          ghostNote = prevGhost ? '👻 刷新最快鬼影紀錄！比上次快了 ' + (prevGhost.secs - Number(j.secs)).toFixed(1) + ' 秒' : '👻 已存成你的最佳鬼影紀錄，下次跑可以跟自己賽跑！';
+        } else {
+          ghostNote = '👻 最快鬼影紀錄是 ' + prevGhost.secs.toFixed(1) + ' 秒（這次慢了 ' + (Number(j.secs) - prevGhost.secs).toFixed(1) + ' 秒）';
+        }
+        if (ghostNote) resBox.append(h('div', { class: 'callout', style: 'margin-top:8px' }, ghostNote));
         syncChSel();
         if (firstSim && VX.act) VX.act('simok');
         VX.saveState();

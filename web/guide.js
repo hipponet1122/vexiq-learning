@@ -557,15 +557,15 @@
           : isCur
             ? h('span', { class: 'tag', style: 'background:var(--accent);color:#fff' }, '進行中')
             : h('span', { class: 'tag' }, '待進行');
-      stepNodes.push(h('div', { class: 'plan-step ' + stCls },
+      stepNodes.push(h('div', { class: 'plan-step ' + stCls + (isCur ? ' vx-step-now' : '') },
         h('div', { class: 'plan-num' }, it.done ? '✅' : it.skipped ? '⏭' : String(idx + 1)),
         h('div', { class: 'plan-body' },
           h('div', { class: 'row', style: 'justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap' },
-            h('b', null, it.icon + ' ' + it.title),
+            h('b', null, it.icon + ' ' + it.title, isCur ? h('span', { class: 'vx-now-tag' }, '👈 現在做這步') : null),
             h('div', { class: 'row', style: 'gap:6px;margin:0' }, h('span', { class: 'tag' }, T('約 {n} 分鐘', { n: it.mins })), stBadge)),
           h('div', { class: 'sub', style: 'margin:4px 0 6px' }, it.why),
           h('div', { class: 'row gap', style: 'margin:4px 0 0;flex-wrap:wrap' },
-            !it.done && !it.skipped ? goBtn(it.go, 'btn ' + (isCur ? 'primary ' : '') + 'sm') : null,
+            !it.done && !it.skipped ? goBtn(it.go, 'btn ' + (isCur ? 'primary vx-next-pulse ' : '') + 'sm') : null,
             !it.done && !it.skipped && it.lesson ? h('a', { class: 'btn sm', href: it.lesson }, '📖 看課文') : null,
             !it.done && !it.skipped ? h('button', { type: 'button', class: 'btn ghost sm', onclick: () => markStep(it.id, true) }, '✔ 標記完成') : null,
             it.done && plan.done && plan.done[it.id] ? h('button', { type: 'button', class: 'btn ghost sm', onclick: () => markStep(it.id, false) }, '取消完成') : null,
@@ -612,8 +612,8 @@
     const st = VX.st, user = VX.user;
     const wrap = h('div');
     if (!st.done) {
-      wrap.append(h('div', { class: 'hero start' }, h('div', null, h('h2', null, '歡迎，' + (user.display || user.name) + '！先從這裡開始'), h('p', null, '第一步：定位測驗（約 10 分鐘）。網站會知道你現在會到哪裡，再幫你安排適合的題目。不會的可以直接說「我還不會」，不會被扣分。')), h('a', { class: 'btn primary big', href: '#/placement' }, '開始定位測驗 ▶')),
-        h('div', { class: 'panel' }, h('b', null, '還不確定怎麼用？'), h('p', { class: 'sub' }, '先看「起步任務」：一共 7 個小步驟，每一步都告訴你做什麼、為什麼、怎麼做。'), h('a', { class: 'btn', href: '#/start' }, '看起步任務'), ' ', h('a', { class: 'btn', href: '#/guide' }, '網站怎麼用')));
+      wrap.append(h('div', { class: 'hero start' }, h('div', null, h('h2', null, '歡迎，' + (user.display || user.name) + '！先從這裡開始'), h('p', null, '第一步：定位測驗（約 10 分鐘）。網站會知道你現在會到哪裡，再幫你安排適合的題目。不會的可以直接說「我還不會」，不會被扣分。')), h('a', { class: 'btn primary big vx-next-pulse', href: '#/placement' }, '開始定位測驗 ▶')),
+        h('div', { class: 'panel' }, h('b', null, '還不確定怎麼用？'), h('p', { class: 'sub' }, '先看「網站教學」了解每天 3 步驟與每個按鈕，或看「起步任務」一步步完成。'), h('a', { class: 'btn primary sm', href: '#/guide' }, '🧭 網站使用教學'), ' ', h('a', { class: 'btn sm', href: '#/start' }, '🚀 看起步任務')));
       return wrap;
     }
     const p = VX.guide.plan(st), t = p.today, sum = t.summary;
@@ -626,9 +626,16 @@
         h('div', { class: 'big2' }, t.doneN + ' / ' + t.tasks.length)),
       bar(sum.totalN ? sum.doneN / sum.totalN : 0),
       sum.gainSkills.length ? h('div', { class: 'plan-chips', style: 'margin:8px 0' }, skillGainChips(sum, st)) : null,
-      t.tasks.map((k, i) => h('div', { class: 'task' + (k.done ? ' done' : '') }, h('div', { class: 'tn' }, k.done ? '✅' : k.icon), h('div', { class: 'tb' }, h('b', null, (i + 1) + '. ' + k.t), h('span', { class: 'tag' }, k.time), h('div', { class: 'sub', style: 'margin:2px 0 6px' }, k.detail)), h('div', null, k.done ? h('span', { class: 'tag done' }, '今天完成了') : goBtn(k.go, 'btn primary sm')))),
+      t.tasks.map((k, i) => {
+        const isFirstUndone = !k.done && t.tasks.findIndex((x) => !x.done) === i;
+        return h('div', { class: 'task' + (k.done ? ' done' : '') + (isFirstUndone ? ' vx-step-now' : '') },
+          h('div', { class: 'tn' }, k.done ? '✅' : k.icon),
+          h('div', { class: 'tb' }, h('b', null, (i + 1) + '. ' + k.t), h('span', { class: 'tag' }, k.time), isFirstUndone ? h('span', { class: 'vx-now-tag' }, '👈 現在做這步') : null, h('div', { class: 'sub', style: 'margin:2px 0 6px' }, k.detail)),
+          h('div', null, k.done ? h('span', { class: 'tag done' }, '今天完成了') : goBtn(k.go, 'btn primary sm' + (isFirstUndone ? ' vx-next-pulse' : ''))));
+      }),
       h('div', { class: 'row gap', style: 'margin-top:10px;flex-wrap:wrap' },
         h('a', { class: 'btn primary', href: '#/plan' }, sum.allDone ? '🎉 看今日成果／加練 15 分鐘' : '📅 開啟課表一步步學習 ▶'),
+        h('a', { class: 'btn sm', href: '#/guide' }, '🧭 網站使用教學'),
         h('span', { class: 'sub', style: 'align-self:center' }, sum.allDone ? '今天的課表都完成了！想多練隨時可以加碼。' : '想換 15／30／45／60 分鐘課表，點左邊就能調整。'))));
     // 起步任務
     if (p.start.next) {
@@ -826,9 +833,29 @@
     } }, x.icon + ' ' + x.t));
     const switchAud = h('div', { class: 'row gap', style: 'margin:0' },
       h('a', { class: 'btn sm' + (aud === 'kid' ? ' primary' : ''), href: '#/guide/kid' }, '給孩子'), h('a', { class: 'btn sm' + (aud === 'parent' ? ' primary' : ''), href: '#/guide/parent' }, '給家長'));
+    const flowCard = aud === 'kid' ? h('div', { class: 'gd-flow' },
+      h('h3', { style: 'margin:0 0 10px' }, '🗺️ 每天打開網站，照這 3 步走就不會迷路！'),
+      h('div', { class: 'gd-flow-row' },
+        h('a', { class: 'gd-flow-step', href: '#/plan' }, h('div', { class: 'gd-flow-no' }, '1'), h('b', null, '📅 看今日課表'), h('small', null, '跟著發光的「現在做這步」按')),
+        h('span', { class: 'gd-flow-arr', 'aria-hidden': 'true' }, '➜'),
+        h('a', { class: 'gd-flow-step', href: '#/skill/A1' }, h('div', { class: 'gd-flow-no' }, '2'), h('b', null, '📖 先學觀念'), h('small', null, '先猜 → 看懂 → 試試看 → 小檢查')),
+        h('span', { class: 'gd-flow-arr', 'aria-hidden': 'true' }, '➜'),
+        h('a', { class: 'gd-flow-step', href: '#/sim' }, h('div', { class: 'gd-flow-no' }, '3'), h('b', null, '🖥️ 練習與實戰'), h('small', null, '刷 5 題、跑模擬器或寫筆記'))),
+      h('div', { class: 'gd-legend' },
+        h('span', null, '📖 還沒學觀念'),
+        h('span', null, '📖✓ 已學會觀念'),
+        h('span', null, '🟢 已精通'),
+        h('span', null, '🟡 練習中'),
+        h('span', null, '★ 熟練度星數')),
+      VX.tour ? h('div', { class: 'gd-tours' },
+        h('b', null, '🔦 不知道某個頁面的按鈕在幹嘛？點下面直接帶你逛一遍：'),
+        h('div', { class: 'row gap', style: 'margin-top:8px;flex-wrap:wrap' },
+          [['#/', 'home', '🏠 逛首頁'], ['#/plan', 'plan', '📅 逛今日課表'], ['#/skill/A1', 'skill', '📖 逛技能教學'], ['#/sim', 'sim', '🖥️ 逛模擬器'], ['#/arena3d', 'arena3d', '🏟️ 逛 3D 練習場'], ['#/build/parts', 'build/parts', '🧩 逛零件百科'], ['#/notebook', 'notebook', '📓 逛工程筆記'], ['#/compete', 'compete', '🏆 逛比賽專區']].map(([hr, k, lb]) =>
+            h('button', { type: 'button', class: 'btn sm', onclick: () => VX.tour.goAndTour(hr, k) }, lb)))) : null
+    ) : null;
     VX.app.replaceChildren(VX.shell(h('div', null,
-      h('div', { class: 'gd-hero' }, h('div', { class: 'em' }, aud === 'kid' ? '🤖' : '👪'), h('div', null, h('h2', null, aud === 'kid' ? '歡迎！這裡教你怎麼用這個網站' : '給家長的使用說明'), h('p', null, aud === 'kid' ? '挑一個分頁看就好，不用一次看完。' : '你不需要會 VEX IQ，每週大約 10 分鐘就夠。'))),
-      switchAud, h('div', { class: 'gd-tabs', role: 'tablist' }, btns), sections), { title: '網站怎麼用', icon: '🧭' }));
+      h('div', { class: 'gd-hero' }, h('div', { class: 'em' }, aud === 'kid' ? '🤖' : '👪'), h('div', null, h('h2', null, aud === 'kid' ? '歡迎！這裡教你怎麼用這個網站' : '給家長的使用說明'), h('p', null, aud === 'kid' ? '每個功能頁右上角都有「❓ 本頁怎麼用」，隨時都能叫出聚光燈導覽！' : '你不需要會 VEX IQ，每週大約 10 分鐘就夠。'))),
+      switchAud, flowCard, h('div', { class: 'gd-tabs', role: 'tablist' }, btns), sections), { title: '網站怎麼用', icon: '🧭' }));
   }
 
   VX.routes.plan = () => viewPlan();

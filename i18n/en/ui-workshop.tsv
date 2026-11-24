@@ -1,0 +1,141 @@
+133f52	— Empty —
+e1e6a6	⚙️ Smart Motor
+4e58c6	📏 Distance Sensor
+eb4f7c	🎨 Color / Optical Sensor
+e05b68	🧭 Gyro Sensor
+658df8	🔘 Bumper Switch
+922885	💡 Touch LED
+6182cb	👁️ AI Vision Sensor
+78814d	" role="img" aria-label="60s score progress chart" style="width:100%;max-width:420px;height:auto">
+0d8620	Give your robot a cool name (e.g., Bolt)
+501215	Team number or version (e.g., v2.1 Chassis Upgrade)
+fc8ae9	Robot profile saved ✔
+5b7396	 device
+396159	Name (e.g., leftMotor)
+c6775b	 name
+2ed35d	 Reverse
+f76eb2	What did you change? (e.g., 12:36 gear arm)
+6b3d49	60s Score
+3809b1	Please enter a change note or score
+5a10cd	Practice log
+fd5069	Robot revision logged ✔
+c54021	No ports filled in yet
+1fb0fe	\n\nRecent revisions:\n
+5cafbd	My Robot
+a6e0d7	 Wiring & Revision Log
+4d0537	Record current 12-port wiring and revision history
+8239c9	Verified to match VEXcode Devices setup
+19af4f	🤖 My Robot Profile
+094b42	Robot Name
+d3b96b	Team / Current Version
+c0204d	💾 Save Profile
+3d110a	📓 Export to Engineering Notebook
+d3a04c	🔌 Brain 12 Smart Port Wiring Map
+8fb2c1	Motors: 
+50851d	 / 6
+f54630	Record your real wiring here so VEXcode Devices always matches (saves automatically).
+918d28	⚠️ Game rule (R9): max 6 Smart Motors per robot—you are over the limit!
+b8929f	📈 Revisions & 60s High-Score Curve
+bc4efb	➕ Add Revision Entry
+771a47	No revision logs yet—record one after your next 60s run!
+62826b	My Robot Profile
+348b77	Motor won't move at all
+e46285	Does the Brain screen light up?
+d31aef	🔋 Check the battery first
+e67394	Make sure the battery clicks firmly in place and the indicator lights show charge (2+ bars recommended).
+a4b42b	Does the port number in VEXcode Devices exactly match the port plugged into the Brain?
+b5e70c	🔌 Port number mismatch!
+bbbdb0	Most common cause! Check which Smart Port the cable is in, update VEXcode Devices to match, and download again.
+4598e2	Are all blocks snapped underneath "when started"?
+59ef20	🧩 Blocks not attached to start
+56cad2	Loose blocks in the workspace never run! Drag and snap them directly under "when started".
+5fc8ed	⬇️ Check re-download and cable condition
+7c797b	Always click Download after editing and pick the right slot on the Brain. Still stuck? Swap in another Smart Cable to test.
+c77dc3	Spins in place when driving forward
+4fd57a	Are the left and right motors mounted facing opposite directions?
+fb7958	In VEXcode Devices, are BOTH motors set to Reverse—or NEITHER set to Reverse?
+f2b017	🔁 Set Reverse on EXACTLY ONE motor
+f97e6f	When motors are mirrored left/right, exactly one must be reversed so both wheels drive forward together!
+e6789e	⚙️ Check if one wheel is jammed
+b4ee4d	Spin both wheels gently by hand: if a shaft collar rubs too tightly on one side, the robot will pivot around it.
+5c1108	⚙️ Check left/right gear counts
+d775b9	Unequal gear stages (e.g., 2 gears vs. 3 gears) reverse spin direction—make sure both sides are symmetric.
+0a96b4	Drifts sideways when driving straight
+e736b6	Spin both wheels by hand—does one side feel tighter or rougher?
+92735b	🔧 Fix mechanical friction first
+cbc93b	Check for bent shafts or tight collars rubbing beams. Loosening the tight side fixes most straight-drive drift!
+c309a7	Are you using a Gyro and keeping the robot still during calibration?
+b88744	🧭 Add Gyro heading lock
+e4796c	Motors have tiny natural speed differences. Calibrate the Gyro while still for 2s, then use P control to hold heading (try Control Lab).
+7e33a8	🎛️ Tune speed and Kp
+6a996a	100% speed often causes wheel slip—try 50%–70%. If the robot wobbles left/right, cut Kp in half.
+a484ce	Arm can't lift or slowly drops down
+5d3086	Can the arm not lift at all, or does it lift and then slowly sag down?
+2fb98e	Lifts then slowly drops
+534711	Cannot lift at all
+1f680d	🔒 Set motor stopping mode to hold
+e86b2f	Add "set [armMotor] stopping to [hold]" at the start so the motor actively holds the arm up!
+c793c4	⚙️ Add gear reduction + rubber bands
+28caee	Direct drive struggles on long arms! Use small-to-large gears (12:36 or 12:60 for 3×–5× torque) and rubber band assist.
+969bae	Sensor ignores objects or reads wrong
+50b958	Is your "if" block inside a "forever" or "repeat until" loop?
+118085	🔁 A single "if" only checks for 0.001s!
+73011e	💡 Check threshold direction & lighting/distance
+654508	Check < vs. > isn't flipped; keep Color Sensor 10–35 mm from the object and re-measure under venue lighting.
+4b547e	Download to Brain failed
+f9edd5	Does your USB-C cable support data transfer (not charge-only)?
+be9c10	🔋 Switch to a data-capable USB-C cable
+d6da43	Many cheap phone cables only charge and cannot transfer data! Use the VEX cable or a verified data cable.
+8051db	🔄 Restart Brain & check VEXcode icon
+43f72c	Power-cycle the Brain, reconnect USB, and make sure the Brain icon in VEXcode turns green; update VEXos if prompted.
+7bf665	🩺 Robot acting up? Pick the closest symptom!
+402589	Don't panic! Follow these yes/no questions to diagnose it yourself like a robotics engineer.
+33fdfc	✅ Most likely cause found!
+262bef	🩺 Check another symptom
+d0e8fa	↩ Start over
+ead554	📓 Log in Debug Notebook
+106b04	 Symptom: 
+9578bd	Yes
+0b5081	No
+90f80f	‹ Pick another symptom
+3abbf3	Robot Troubleshooter
+82a9c7	Level 1: Drive forward 200 mm
+e74574	Enter the distance to drive forward (200).
+b64f5f	Level 2: Turn right 90 degrees
+9222c4	Use uppercase RIGHT for turning right.
+418fbf	Level 3: Set drive velocity to 60%
+5e036e	Enter the speed percentage number.
+5366b5	Level 4: Wait 2 seconds
+8e59ea	wait 2 seconds
+068d55	Enter the wait time in seconds (2).
+042252	Level 5: Repeat 4 times for a square
+a22a44	A square has 4 sides—put the repeat count inside range().
+91c5c6	Level 6: Stop if distance < 150 mm
+4a392e	Enter the stop threshold distance 150.
+fab989	Level 7: Create variable d and add 50
+d836b6	"change by 50" means adding 50 in Python.
+190f37	Level 8: Set arm motor stopping to hold
+6413d6	Use uppercase HOLD for hold mode in VEXcode Python.
+d510e3	Fill here
+ac619c	Python fill-in answer
+150a81	🎉 Correct! You matched the blocks to Python!
+b7a276	❌ Almost! Hint: 
+f9da46	🐍 Blocks → Python Fill-in Challenge
+6af705	Completed 
+e24dbc	 levels
+914633	Match the VEXcode blocks on the left and fill in the missing blank in Python on the right!
+ec3281	🧩 VEXcode Blocks
+241e3a	🐍 Matching Python Code
+f5382e	✔ Check Answer
+d15988	💡 Hint: 
+724bbc	💡 Show Hint
+6e7413	Python Fill-in Labs
+c4face	🐛 Mistake Dojo
+33defa	Missed practice questions appear here—get each one right once to clear it off the list!
+964022	⚔️ Clear Mistakes Now (
+88287d	📖 Review Lesson
+b6407c	💡 Explanation: 
+99f634	🎉 Awesome! Zero mistakes left to clear!
+e13510	Keep it up—head back to your daily plan or practice new skills!
+075be2	📅 Back to Daily Plan
+b79529	Mistake Dojo

@@ -733,7 +733,9 @@
 
   /* ============ 比賽專區 ============ */
   async function viewCompete(a, b) {
-    const nav = h('div', { class: 'row gap', style: 'margin:10px 0' }, [['', '總覽'], ['timer', '⏱️ 場地計時記分'], ['prep', '🎒 賽前準備與分工'], ['season', '當季 Level Up'], ['plan', '得分規劃器'], ['taiwan', '🇹🇼 台灣賽事路線'], ['skills', '技能賽練習'], ['vocab', '英中術語卡'], ['interview', '面談練習']].map(([k, n]) => h('a', { class: 'btn sm' + ((a || '') === k ? ' primary' : ''), href: '#/compete' + (k ? '/' + k : '') }, n)));
+    if (a === 'mock' && VX.competePro) return VX.competePro.viewMock();
+    if (a === 'board' && VX.competePro) return VX.competePro.viewBoard();
+    const nav = h('div', { class: 'row gap', style: 'margin:10px 0' }, [['', '總覽'], ['board', '🤝 策略白板'], ['mock', '🎤 面談模擬'], ['timer', '⏱️ 場地計時記分'], ['prep', '🎒 賽前準備與分工'], ['season', '當季 Level Up'], ['plan', '得分規劃器'], ['taiwan', '🇹🇼 台灣賽事路線'], ['skills', '技能賽練習'], ['vocab', '英中術語卡'], ['interview', '面談練習']].map(([k, n]) => h('a', { class: 'btn sm' + ((a || '') === k ? ' primary' : ''), href: '#/compete' + (k ? '/' + k : '') }, n)));
     if (a === 'timer') return matchTimer(nav);
     if (a === 'prep') return prep(nav);
     if (a === 'season') return season(nav);
@@ -745,18 +747,20 @@
     paint(h('div', null, nav,
       h('div', { class: 'panel' }, h('h2', null, '🏆 比賽專區'), h('p', null, '長期目標是參加區域賽、國際賽。這裡幫你把「機器人能力」和「表達能力」一起練起來。'),
         h('div', { class: 'tiles' },
-          h('a', { class: 'tile', href: '#/arena3d', style: 'background:#0ea5e9;border-color:#0369a1;color:#fff' }, h('span', { class: 'ti' }, '🏟️'), '3D 練習場', h('small', { style: 'color:rgba(255,255,255,.9)' }, '3D 投球得分＋音效')),
-          h('a', { class: 'tile', href: '#/pathplan', style: 'background:#10b981;border-color:#047857;color:#fff' }, h('span', { class: 'ti' }, '🗺️'), '自動路徑規劃器', h('small', { style: 'color:rgba(255,255,255,.9)' }, '點路線轉積木／Python')),
-          h('a', { class: 'tile', href: '#/compete/timer', style: 'background:#ef4444;border-color:#b91c1c;color:#fff' }, h('span', { class: 'ti' }, '🚨'), '場地計時與記分', h('small', { style: 'color:rgba(255,255,255,.9)' }, '60秒倒數＋官方音效')),
-          h('a', { class: 'tile', href: '#/compete/prep', style: 'background:#8b5cf6;border-color:#6d28d9;color:#fff' }, h('span', { class: 'ti' }, '🎒'), '賽前準備與分工', h('small', { style: 'color:rgba(255,255,255,.9)' }, '組隊、駕駛模式、清單')),
-          h('a', { class: 'tile', href: '#/compete/season', style: 'background:#f1ae34;border-color:#b38136' }, h('span', { class: 'ti' }, '🎯'), '當季 Level Up', h('small', null, '規則、計分、策略')),
-          h('a', { class: 'tile', href: '#/control', style: 'background:#14b8a6;border-color:#0f766e;color:#fff' }, h('span', { class: 'ti' }, '🧪'), '控制實驗室', h('small', { style: 'color:rgba(255,255,255,.9)' }, '走直線、PID、里程計')),
-          h('a', { class: 'tile', href: '#/compete/taiwan', style: 'background:#f97316;border-color:#c2410c;color:#fff' }, h('span', { class: 'ti' }, '🇹🇼'), '台灣賽事路線', h('small', { style: 'color:rgba(255,255,255,.9)' }, '邀請賽→預賽→冠軍賽')),
-          h('a', { class: 'tile', href: '#/compete/skills', style: 'background:#77b2ff;border-color:#5a85bb' }, h('span', { class: 'ti' }, '⏱️'), '技能賽練習', h('small', null, '記錄分數、看進步')),
-          h('a', { class: 'tile', href: '#/compete/vocab', style: 'background:#bf9dee;border-color:#8d76ae' }, h('span', { class: 'ti' }, '🔤'), '英中術語卡', h('small', null, '比賽英文單字')),
-          h('a', { class: 'tile', href: '#/compete/interview', style: 'background:#5ecd98;border-color:#4a9873' }, h('span', { class: 'ti' }, '🎤'), '面談練習', h('small', null, '練習跟評審說明')),
-          h('a', { class: 'tile', href: '#/notebook', style: 'background:#f2cd16;border-color:#b4982e' }, h('span', { class: 'ti' }, '📓'), '工程筆記', h('small', null, '設計獎的關鍵')),
-          h('a', { class: 'tile', href: '#/resources', style: 'background:#a5d8ff;border-color:#5a85bb' }, h('span', { class: 'ti' }, '🔗'), '學習資源', h('small', null, 'VEX 官方與開源專案')))),
+          h('a', { class: 'tile', href: '#/compete/board', style: '--tc:#0284c7;--ts:#0369a1' }, h('span', { class: 'ti' }, '🤝'), h('span', { class: 'tnm' }, '合作策略白板'), h('small', null, '跟隊友在場地畫路線')),
+          h('a', { class: 'tile', href: '#/compete/mock', style: '--tc:#7c3aed;--ts:#6d28d9' }, h('span', { class: 'ti' }, '🎤'), h('span', { class: 'tnm' }, '評審面談模擬'), h('small', null, '抽 3 題 60 秒計時快問快答')),
+          h('a', { class: 'tile', href: '#/arena3d', style: '--tc:#0ea5e9;--ts:#0369a1' }, h('span', { class: 'ti' }, '🏟️'), h('span', { class: 'tnm' }, '3D 練習場'), h('small', null, '3D 投球得分＋音效')),
+          h('a', { class: 'tile', href: '#/pathplan', style: '--tc:#10b981;--ts:#047857' }, h('span', { class: 'ti' }, '🗺️'), h('span', { class: 'tnm' }, '自動路徑規劃器'), h('small', null, '點路線轉積木／Python')),
+          h('a', { class: 'tile', href: '#/compete/timer', style: '--tc:#ef4444;--ts:#b91c1c' }, h('span', { class: 'ti' }, '🚨'), h('span', { class: 'tnm' }, '場地計時與記分'), h('small', null, '60秒倒數＋官方音效')),
+          h('a', { class: 'tile', href: '#/compete/prep', style: '--tc:#8b5cf6;--ts:#6d28d9' }, h('span', { class: 'ti' }, '🎒'), h('span', { class: 'tnm' }, '賽前準備與分工'), h('small', null, '組隊、駕駛模式、清單')),
+          h('a', { class: 'tile', href: '#/compete/season', style: '--tc:#f59e0b;--ts:#b45309' }, h('span', { class: 'ti' }, '🎯'), h('span', { class: 'tnm' }, '當季 Level Up'), h('small', null, '規則、計分、策略')),
+          h('a', { class: 'tile', href: '#/control', style: '--tc:#0d9488;--ts:#0f766e' }, h('span', { class: 'ti' }, '🧪'), h('span', { class: 'tnm' }, '控制實驗室'), h('small', null, '走直線、PID、里程計')),
+          h('a', { class: 'tile', href: '#/compete/taiwan', style: '--tc:#ea580c;--ts:#c2410c' }, h('span', { class: 'ti' }, '🇹🇼'), h('span', { class: 'tnm' }, '台灣賽事路線'), h('small', null, '邀請賽→預賽→冠軍賽')),
+          h('a', { class: 'tile', href: '#/compete/skills', style: '--tc:#2563eb;--ts:#1d4ed8' }, h('span', { class: 'ti' }, '⏱️'), h('span', { class: 'tnm' }, '技能賽練習'), h('small', null, '記錄分數、看進步')),
+          h('a', { class: 'tile', href: '#/compete/vocab', style: '--tc:#9333ea;--ts:#7e22ce' }, h('span', { class: 'ti' }, '🔤'), h('span', { class: 'tnm' }, '英中術語卡'), h('small', null, '比賽英文單字')),
+          h('a', { class: 'tile', href: '#/compete/interview', style: '--tc:#059669;--ts:#047857' }, h('span', { class: 'ti' }, '📝'), h('span', { class: 'tnm' }, '面談題庫練習'), h('small', null, '寫下給評審的回答')),
+          h('a', { class: 'tile', href: '#/notebook', style: '--tc:#eab308;--ts:#a16207' }, h('span', { class: 'ti' }, '📓'), h('span', { class: 'tnm' }, '工程筆記'), h('small', null, '設計獎的關鍵')),
+          h('a', { class: 'tile', href: '#/resources', style: '--tc:#3b82f6;--ts:#1d4ed8' }, h('span', { class: 'ti' }, '🔗'), h('span', { class: 'tnm' }, '學習資源'), h('small', null, 'VEX 官方與在地資源')))),
       h('div', { class: 'panel' }, h('h3', null, '比賽都在比什麼？（概念）'),
         h('ul', null, h('li', null, h('b', null, 'Robot Skills（技能賽）'), '：單一機器人在限定時間內盡量得分，分「手動駕駛」和「自動程式」兩種，一個人也可以練。'),
           h('li', null, h('b', null, 'Teamwork（團隊合作賽）'), '：兩支隊伍組成聯盟一起得分，要溝通、互相配合。'),
@@ -1325,6 +1329,7 @@
     ['台灣賽事與在地資源', [
       ['台灣賽事路線（本站整理）', '#/compete/taiwan', '邀請賽 → 預賽 → 冠軍賽 → 世界賽的大致流程與參賽準備清單。'],
       ['VEX Taiwan Open（VTO）官網', 'https://vto.cacet.org/', '台灣 VEX 賽事的官方網站：日程、報名簡章、賽前通知、得獎名單。主辦：國立臺北教育大學、中華資訊與科技教育學會。'],
+      ['玩樂高手（DP Robotics Lab）', 'https://dproboticslab.com', '台灣 VEX IQ 與機器人教育團隊，提供課程資訊、實戰經驗與比賽分享。第三方內容，請自行判斷。'],
       ['庫樂思機器人 Curious Blog', 'https://curious-edu.com/blog/', '台灣教育機構的部落格，會分享賽季車型與策略心得。第三方內容，請自行判斷。'],
     ]],
     ['問問題與給教練、家長', [

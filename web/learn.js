@@ -201,45 +201,57 @@
       bar.replaceChildren(...steps.map((x, i) => h('button', { type: 'button', role: 'tab', 'aria-selected': i === cur ? 'true' : 'false', class: 'lstep' + (i === cur ? ' on' : '') + (i < cur || (done && x[0] !== 'do') ? ' past' : ''), onclick: () => go(i) },
         h('span', { 'aria-hidden': 'true' }, x[1]), h('small', null, x[2]))));
     }
-    const nextBtn = (label) => h('div', { class: 'row gap lnext' }, cur > 0 ? h('button', { class: 'btn', type: 'button', onclick: () => go(cur - 1) }, '‹ 上一步') : null, h('button', { class: 'btn primary', type: 'button', onclick: () => go(cur + 1) }, label || '下一步 ›'));
+    const nextBtn = (label, pulse) => h('div', { class: 'row gap lnext' }, cur > 0 ? h('button', { class: 'btn', type: 'button', onclick: () => go(cur - 1) }, '‹ 上一步') : null, h('button', { class: 'btn primary' + (pulse ? ' vx-next-pulse' : ''), type: 'button', onclick: () => go(cur + 1) }, label || '下一步 ›'));
 
     function stepGuess() {
-      const g = L.guess; const box = h('div', { class: 'lpanel' });
+      const g = L.guess; const box = h('div', { class: 'lpanel vx-fade-in' });
       put(box, h('h3', null, '🤔 先猜猜看'), h('p', null, '還沒學也沒關係，憑直覺猜一個。猜錯是正常的，這就是接下來要學的。'), h('p', { class: 'lq' }, g.q), g.code ? VX.blocksEl(g.code) : null);
       const fb = h('div', { class: 'lfb' });
+      const nb = nextBtn('開始學 ›', false);
       const opts = g.opts.map((o, k) => h('button', { class: 'lopt', type: 'button', onclick: () => {
         opts.forEach((b, j) => { b.disabled = true; if (j === g.a) b.classList.add('ok'); });
         if (k !== g.a) opts[k].classList.add('no');
         fb.className = 'lfb show ' + (k === g.a ? 'ok' : 'soft');
         fb.textContent = (k === g.a ? '👍 猜對了！' : '沒關係，答案是「' + g.opts[g.a] + '」。') + (g.why ? ' ' + g.why : '') + '　下一步看看為什麼。';
+        nb.lastChild.classList.add('vx-next-pulse');
       } }, o));
-      put(box, h('div', { class: 'lopts' }, opts), fb, nextBtn('開始學 ›'));
+      put(box, h('div', { class: 'lopts' }, opts), fb, nb);
       return box;
     }
 
     function stepRead() {
       const cards = L.cards; let ci = 0;
-      const box = h('div', { class: 'lpanel' });
+      const box = h('div', { class: 'lpanel vx-fade-in' });
+      const dots = h('div', { class: 'lcard-dots' });
       const card = h('div', { class: 'lcard' });
       const nav = h('div', { class: 'row gap lnext' });
       function paint() {
         const c = cards[ci];
-        fill(card, h('div', { class: 'lcount' }, (ci + 1) + ' / ' + cards.length), h('h3', null, c.t), h('div', { class: 'lesson', html: c.b }), c.svg ? h('div', { class: 'lsvg', html: c.svg }) : null,
-          c.tip ? h('div', { class: 'callout' }, '💡 ' + c.tip) : null, c.warn ? h('div', { class: 'callout warn' }, '⚠️ 常見錯誤：' + c.warn) : null);
+        dots.replaceChildren(...cards.map((cc, k) => h('button', { type: 'button', class: 'lcard-dot' + (k === ci ? ' on' : k < ci ? ' past' : ''), onclick: () => { ci = k; paint(); } }, (k + 1) + '. ' + cc.t)));
+        card.className = 'lcard vx-fade-in';
+        const isLast = ci === cards.length - 1;
+        fill(card,
+          h('div', { class: 'lcount' }, T('重點卡片 {a} / {b}', { a: ci + 1, b: cards.length })),
+          h('h3', { class: 'lcard-title' }, c.t),
+          h('div', { class: 'lesson', html: c.b }),
+          c.svg ? h('div', { class: 'lsvg', html: c.svg }) : null,
+          c.tip ? h('div', { class: 'callout ltip' }, '💡 小訣竅：' + c.tip) : null,
+          c.warn ? h('div', { class: 'callout warn' }, '⚠️ 常見錯誤：' + c.warn) : null,
+          isLast ? h('div', { class: 'lready-tip' }, '✨ 重點都看懂了！點下方發光按鈕，去「試試看」動手玩一下吧。') : null);
         nav.replaceChildren(
           h('button', { class: 'btn', type: 'button', onclick: () => { if (ci > 0) { ci--; paint(); } else if (cur > 0) go(cur - 1); } }, '‹ 上一步'),
-          ci < cards.length - 1 ? h('button', { class: 'btn primary', type: 'button', onclick: () => { ci++; paint(); } }, '下一張 ›')
-            : h('button', { class: 'btn primary', type: 'button', onclick: () => { reach('read'); go(cur + 1); } }, L.lab ? '去試試看 ›' : '去小檢查 ›'));
+          !isLast ? h('button', { class: 'btn primary vx-next-pulse', type: 'button', onclick: () => { ci++; paint(); } }, '下一張重點 ›')
+            : h('button', { class: 'btn primary vx-next-pulse', type: 'button', onclick: () => { reach('read'); go(cur + 1); } }, L.lab ? '去試試看 ›' : '去小檢查 ›'));
       }
       paint();
-      put(box, h('h3', null, '📖 看懂它'), card, nav);
+      put(box, h('h3', null, '📖 看懂它'), dots, card, nav);
       if (level >= 2 && L.extra) put(box, h('details', { class: 'lessonbox', open: level === 3 }, h('summary', null, '🚀 進階補充（你已經有基礎了，可以看這個）'), h('div', { class: 'body', html: L.extra })));
       return box;
     }
 
     function stepLab() {
       const labs = Array.isArray(L.lab) ? L.lab : [L.lab];
-      const box = h('div', { class: 'lpanel' });
+      const box = h('div', { class: 'lpanel vx-fade-in' });
       put(box, h('h3', null, '🔬 試試看'));
       labs.forEach((lb) => {
         if (lb.title) put(box, h('h4', null, lb.title));
@@ -247,19 +259,19 @@
         const w = WID[lb.type]; if (w) put(box, w(lb));
         if (lb.see) put(box, h('div', { class: 'callout' }, '🔎 觀察重點：' + lb.see));
       });
-      const nb = nextBtn('去小檢查 ›'); nb.lastChild.addEventListener('click', () => reach('lab'));
+      const nb = nextBtn('去小檢查 ›', true); nb.lastChild.addEventListener('click', () => reach('lab'));
       put(box, nb);
       return box;
     }
 
     function stepCheck() {
-      const qs = L.check; const box = h('div', { class: 'lpanel' });
+      const qs = L.check; const box = h('div', { class: 'lpanel vx-fade-in' });
       let qi = 0, right = 0, wrong = 0;
       const area = h('div');
       function ask() {
         if (qi >= qs.length) return fin();
         const q = qs[qi]; const order = VX.shuffle(q.opts.map((_, k) => k));
-        const fb = h('div', { class: 'lfb' }); const nx = h('button', { class: 'btn primary', type: 'button', style: 'display:none', onclick: () => { qi++; ask(); } }, qi === qs.length - 1 ? '看結果 ›' : '下一題 ›');
+        const fb = h('div', { class: 'lfb' }); const nx = h('button', { class: 'btn primary vx-next-pulse', type: 'button', style: 'display:none', onclick: () => { qi++; ask(); } }, qi === qs.length - 1 ? '看結果 ›' : '下一題 ›');
         const btns = order.map((k) => h('button', { class: 'lopt', type: 'button', onclick: () => {
           btns.forEach((b, j) => { b.disabled = true; if (order[j] === q.a) b.classList.add('ok'); });
           const okk = k === q.a; if (!okk) btns[order.indexOf(k)].classList.add('no');
@@ -276,11 +288,11 @@
         if (pass && !rr.d) { rr.d = VX.todayStr(); if (VX.act) VX.act('learn', s.id); }
         VX.saveState();
         paintBar(); paintCta();
-        fill(area, h('div', { class: 'lresult ' + (pass ? 'ok' : 'soft') },
+        fill(area, h('div', { class: 'lresult vx-fade-in ' + (pass ? 'ok' : 'soft') },
           h('h3', null, pass ? '🎉 學會了！（' + right + ' / ' + qs.length + '）' : '差一點點（' + right + ' / ' + qs.length + '）'),
           h('p', null, pass ? '觀念通過了！可以去動手做，或直接去練習題把它練熟。' : '沒關係，回去再看一遍「看懂它」，再來試一次，通常第二次就過了。'),
           h('div', { class: 'row gap' },
-            pass ? h('button', { class: 'btn primary', type: 'button', onclick: () => go(cur + 1) }, L.doit ? '去動手做 ›' : '完成') : h('button', { class: 'btn primary', type: 'button', onclick: () => go(steps.findIndex((x) => x[0] === 'read')) }, '📖 回去看一遍'),
+            pass ? h('button', { class: 'btn primary vx-next-pulse', type: 'button', onclick: () => go(cur + 1) }, L.doit ? '去動手做 ›' : '完成') : h('button', { class: 'btn primary vx-next-pulse', type: 'button', onclick: () => go(steps.findIndex((x) => x[0] === 'read')) }, '📖 回去看一遍'),
             h('button', { class: 'btn', type: 'button', onclick: () => { qi = 0; right = 0; wrong = 0; ask(); } }, '🔁 再做一次小檢查'),
             pass ? h('a', { class: 'btn', href: '#/practice/' + s.id }, '✏️ 直接去練習') : null)));
       }
@@ -290,7 +302,7 @@
     }
 
     function stepDo() {
-      const d = L.doit; const box = h('div', { class: 'lpanel' });
+      const d = L.doit; const box = h('div', { class: 'lpanel vx-fade-in' });
       put(box, h('h3', null, '🛠️ 動手做：' + d.t));
       if (d.why) put(box, h('p', null, d.why));
       if (d.steps) put(box, h('ol', null, d.steps.map((x) => h('li', null, x))));
@@ -298,7 +310,7 @@
       const links = (d.links || []).map(([lb, hr]) => h('a', { class: 'btn', href: hr }, lb));
       put(box, h('div', { class: 'row gap' }, links, h('a', { class: 'btn', href: '#/notebook' }, '📓 去寫工程筆記')));
       const fin = h('button', { class: 'btn primary', type: 'button', onclick: () => { const rr = rec(s.id, true); rr.s = 5; VX.saveState(); fin.textContent = '✓ 已完成，再去練習題吧'; } }, '我做完了 ✓');
-      put(box, h('div', { class: 'row gap lnext' }, h('button', { class: 'btn', type: 'button', onclick: () => go(cur - 1) }, '‹ 上一步'), fin, h('a', { class: 'btn primary', href: '#/practice/' + s.id }, '✏️ 去練習這個技能（5 題）')));
+      put(box, h('div', { class: 'row gap lnext' }, h('button', { class: 'btn', type: 'button', onclick: () => go(cur - 1) }, '‹ 上一步'), fin, h('a', { class: 'btn primary vx-next-pulse', href: '#/practice/' + s.id }, '✏️ 去練習這個技能（5 題）')));
       return box;
     }
 
@@ -308,11 +320,13 @@
       const done = !!rNow.d;
       fill(cta,
         done ? h('div', { class: 'lbadge' }, '✅ 已學會（' + rNow.d + '）') : h('div', { class: 'lbadge soft' }, '還沒通過小檢查：先學完上面幾步，練習題會更順。'),
-        h('a', { class: 'btn ' + (lock ? '' : 'primary'), href: '#/practice/' + s.id, onclick: (e) => { if (lock) { e.preventDefault(); VX.toast('先把上面的教學看完、通過小檢查，再來練習會更輕鬆'); go(steps.findIndex((x) => x[0] === 'check')); } } }, '✏️ 練習這個技能（5 題）'));
+        h('a', { class: 'btn ' + (lock ? '' : 'primary vx-next-pulse'), href: '#/practice/' + s.id, onclick: (e) => { if (lock) { e.preventDefault(); VX.toast('先把上面的教學看完、通過小檢查，再來練習會更輕鬆'); go(steps.findIndex((x) => x[0] === 'check')); } } }, '✏️ 練習這個技能（5 題）'));
     }
 
+    const progFill = h('div', { class: 'lprog-fill' });
     function draw() {
       paintBar(); paintCta();
+      progFill.style.width = Math.round(((cur + 1) / steps.length) * 100) + '%';
       const key = steps[cur][0];
       fill(body, key === 'guess' ? stepGuess() : key === 'read' ? stepRead() : key === 'lab' ? stepLab() : key === 'check' ? stepCheck() : stepDo());
     }
@@ -320,8 +334,15 @@
     const r0_ = curRec();
     const startKey = r0_.d ? 'check' : level === 3 && !r0_.s ? 'check' : r0_.s >= 4 ? 'check' : r0_.s >= 2 ? 'lab' : r0_.s >= 1 ? 'read' : (L.guess ? 'guess' : 'read');
     cur = Math.max(0, steps.findIndex((x) => x[0] === (steps.some((y) => y[0] === startKey) ? startKey : 'read')));
+    const goals = (L.cards || []).map((c) => h('span', { class: 'lgoal-chip' }, '✦ ' + c.t));
     const intro = h('div', { class: 'lintro' },
-      h('div', null, h('b', null, '這個技能的學習路線'), h('div', { class: 'sub' }, T('約 {n} 分鐘：先猜 → 看懂 → 試試看 → 小檢查 → 動手做，然後才練習題。', { n: minutes(s.id) }))),
+      h('div', { style: 'flex:1;min-width:220px' },
+        h('div', { class: 'row', style: 'justify-content:space-between;align-items:center;gap:8px' },
+          h('b', null, '📖 本課學習路線'),
+          h('span', { class: 'tag' }, T('約 {n} 分鐘', { n: minutes(s.id) }))),
+        h('div', { class: 'sub', style: 'margin:4px 0 8px' }, '跟著發光按鈕一步步走：先猜 → 看懂 → 試試看 → 小檢查 → 動手做。'),
+        h('div', { class: 'lgoals' }, goals),
+        h('div', { class: 'lprog' }, progFill)),
       level === 3 ? h('div', { class: 'sub' }, '你的熟練度已經很高，可以直接做小檢查或練習。') : null);
     put(wrap, intro, bar, body, cta);
     draw();

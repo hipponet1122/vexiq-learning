@@ -53,13 +53,119 @@
     ],
   };
 
-  // 共用相近外觀的官方 CAD（直到未來補入專屬 .glb）
-  const MODEL_ALIAS = {
-    optical: 'color',
-    vision: 'distance',
-    usbc: 'smartcable',
-    pneumatic: 'motor',
-  };
+  // 沒有原廠 .glb 的 4 個零件改用精準 Three.js 示意模型（絕不借用其他零件外形以免誤導）
+  function buildProceduralPart(THREE, id) {
+    const g = new THREE.Group();
+    const darkPlastic = new THREE.MeshStandardMaterial({ color: 0x262d38, roughness: 0.48, metalness: 0.12 });
+    const greyPlastic = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.45, metalness: 0.15 });
+    const metal = new THREE.MeshStandardMaterial({ color: 0xdbe2ea, roughness: 0.25, metalness: 0.85 });
+    const accentBlue = new THREE.MeshStandardMaterial({ color: 0x0ea5e9, roughness: 0.35, metalness: 0.2 });
+
+    if (id === 'usbc') {
+      // 黑色圓形捲繞線身（CatmullRomCurve3 + TubeGeometry）
+      const pts = [
+        new THREE.Vector3(-1.15, 0.0, 0.45),
+        new THREE.Vector3(-1.35, 0.0, -0.35),
+        new THREE.Vector3(-0.3, 0.06, -0.82),
+        new THREE.Vector3(0.95, 0.0, -0.6),
+        new THREE.Vector3(1.25, -0.04, 0.18),
+        new THREE.Vector3(0.35, -0.02, 0.65),
+        new THREE.Vector3(-0.35, 0.0, 0.22),
+        new THREE.Vector3(0.55, 0.02, -0.15),
+        new THREE.Vector3(1.05, 0.0, 0.55),
+      ];
+      const curve = new THREE.CatmullRomCurve3(pts);
+      const cord = new THREE.Mesh(new THREE.TubeGeometry(curve, 96, 0.068, 14, false), darkPlastic);
+      g.add(cord);
+
+      // 工具：建立一端 USB-C 接頭（橢圓金屬舌片外殼＋磨砂握柄＋護套）
+      const makeUsbCPlug = (isUsbA) => {
+        const plug = new THREE.Group();
+        const boot = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.115, 0.24, 16), greyPlastic);
+        boot.rotation.z = Math.PI / 2; boot.position.x = -0.22; plug.add(boot);
+        const body = new THREE.Mesh(new THREE.BoxGeometry(0.42, isUsbA ? 0.18 : 0.14, isUsbA ? 0.34 : 0.24), darkPlastic);
+        body.position.x = 0.08; plug.add(body);
+        if (isUsbA) {
+          const tip = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.11, 0.26), metal);
+          tip.position.x = 0.44; plug.add(tip);
+          const inner = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.04, 0.2), accentBlue);
+          inner.position.set(0.45, 0.02, 0); plug.add(inner);
+        } else {
+          // USB-C 橢圓金屬頭
+          const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.062, 0.24, 20), metal);
+          tip.rotation.z = Math.PI / 2; tip.scale.set(1, 1, 1.75);
+          tip.position.x = 0.39; plug.add(tip);
+          const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.046, 0.046, 0.25, 20), darkPlastic);
+          rim.rotation.z = Math.PI / 2; rim.scale.set(1, 1, 1.65);
+          rim.position.x = 0.4; plug.add(rim);
+        }
+        return plug;
+      };
+      const plugC = makeUsbCPlug(false);
+      plugC.position.set(-1.12, 0.0, 0.56); plugC.rotation.y = -Math.PI * 0.58;
+      g.add(plugC);
+      const plugA = makeUsbCPlug(true);
+      plugA.position.set(1.08, 0.0, 0.62); plugA.rotation.y = -Math.PI * 0.42;
+      g.add(plugA);
+      return g;
+    }
+
+    if (id === 'pneumatic') {
+      // 氣動儲氣瓶＋氣壓缸＋藍色軟管
+      const tank = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 1.25, 24), accentBlue);
+      tank.rotation.z = Math.PI / 2; tank.position.set(-0.35, 0.28, -0.25); g.add(tank);
+      [-0.97, 0.27].forEach((x) => {
+        const cap = new THREE.Mesh(new THREE.SphereGeometry(0.36, 20, 14), accentBlue);
+        cap.position.set(x, 0.28, -0.25); g.add(cap);
+      });
+      const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 1.05, 20), metal);
+      cyl.rotation.z = Math.PI / 2; cyl.position.set(-0.2, -0.35, 0.35); g.add(cyl);
+      const end1 = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.36, 0.36), darkPlastic);
+      end1.position.set(-0.75, -0.35, 0.35); g.add(end1);
+      const end2 = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.36, 0.36), darkPlastic);
+      end2.position.set(0.35, -0.35, 0.35); g.add(end2);
+      const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.85, 16), metal);
+      rod.rotation.z = Math.PI / 2; rod.position.set(0.82, -0.35, 0.35); g.add(rod);
+      const hoseCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0.45, 0.28, -0.25),
+        new THREE.Vector3(0.85, 0.25, 0.1),
+        new THREE.Vector3(0.35, -0.1, 0.35),
+      ]);
+      g.add(new THREE.Mesh(new THREE.TubeGeometry(hoseCurve, 32, 0.04, 10, false), accentBlue));
+      return g;
+    }
+
+    if (id === 'vision') {
+      // AI 視覺感測器：相機主體＋突出光學鏡頭＋鍍膜玻璃
+      const body = new THREE.Mesh(new THREE.BoxGeometry(1.35, 0.88, 0.62), darkPlastic);
+      g.add(body);
+      const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 0.34, 28), greyPlastic);
+      barrel.rotation.x = Math.PI / 2; barrel.position.z = 0.42; g.add(barrel);
+      const lens = new THREE.Mesh(new THREE.SphereGeometry(0.24, 24, 16), new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.1, metalness: 0.8 }));
+      lens.scale.set(1, 1, 0.45); lens.position.z = 0.56; g.add(lens);
+      const led = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 12), new THREE.MeshStandardMaterial({ color: 0x22c55e, emissive: 0x16a34a, emissiveIntensity: 0.7 }));
+      led.position.set(0.46, 0.26, 0.32); g.add(led);
+      return g;
+    }
+
+    if (id === 'optical') {
+      // 光學感測器：方盒＋正面透明窗口＋雙白光補光 LED
+      const body = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.76, 0.72), darkPlastic);
+      g.add(body);
+      const face = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.56, 0.06), greyPlastic);
+      face.position.z = 0.36; g.add(face);
+      const sensor = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.08, 24), new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.12, metalness: 0.7 }));
+      sensor.rotation.x = Math.PI / 2; sensor.position.z = 0.39; g.add(sensor);
+      const ledMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfef9c3, emissiveIntensity: 0.9 });
+      [-0.28, 0.28].forEach((x) => {
+        const l = new THREE.Mesh(new THREE.SphereGeometry(0.07, 14, 14), ledMat);
+        l.position.set(x, 0, 0.4); g.add(l);
+      });
+      return g;
+    }
+
+    return null;
+  }
 
   // 計算 3D 模型平均明度（0=純黑, 1=純白），用來自動挑選最高對比背景
   function estimateLuminance(THREE, obj) {
@@ -272,8 +378,8 @@
           });
           nextObj = kitGroup;
         } else {
-          const targetId = MODEL_ALIAS[id] || id;
-          nextObj = await loadGlb(loader, targetId);
+          const proc = buildProceduralPart(THREE, id);
+          nextObj = proc || await loadGlb(loader, id);
         }
         if (!alive || mySeq !== reqSeq) return;
         if (rootGroup) scene.remove(rootGroup);
