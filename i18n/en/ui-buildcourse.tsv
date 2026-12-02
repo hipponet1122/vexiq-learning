@@ -1,0 +1,219 @@
+a12a49|Arm module
+338f9a|Basic
+396d19|Build a square frame
+009be7|Learn how beams and pins connect by building a 6×6-hole square.
+14cc6e|6-hole beam ×4, pin ×4
+63b176|Lay two 6-hole beams horizontally, one on top and one below, with 4 holes between them.
+ed2583|Holes are evenly spaced, so you can position parts by counting holes. No ruler needed.
+503e4f|Place two more 6-hole beams vertically over the left and right ends so the holes line up at the four corners.
+7ad3b7|Lay everything out first, then insert pins. Do not force them one by one.
+c1da71|Insert 1 pin in each corner to join the beams.
+01e498|Push each pin all the way in until it clicks or the head sits flat.
+858155|Gently push on opposite corners and feel whether the square turns into a parallelogram.
+789f92|Remember this wobbly feeling. The next level fixes it.
+214e34|I pushed the frame and it skewed into a parallelogram.
+16d7e4|All four corners have pins, none missing
+d3efec|The frame is square, every side 6 holes
+f79cdf|It skews when pushed diagonally (remember this, the next level fixes it)
+dd9ae4|Add a diagonal brace so the frame no longer skews.
+d36591|The square from the last level, diagonal beam ×1, pin ×2
+6310da|Take a long beam and lay it diagonally from the top-left to the bottom-right corner.
+91d75b|The brace splits the square into two triangles. A triangle's side lengths fix its shape, so it cannot skew.
+e36241|Fix both ends of the brace with 2 pins.
+a31803|Fix both ends. With only one end fixed it can still swing.
+5e86dd|Push diagonally again. How much sturdier is it than before?
+581ab1|Write both results in your engineering notebook. That is a test record.
+d1d9d6|With the brace added, it no longer deforms when pushed.
+ec3432|Both ends of the brace have pins
+fd89db|No deformation when pushed diagonally
+207609|I can say in one sentence why triangles are the most stable
+f758e1|Rectangular chassis frame
+534d7a|Build the robot skeleton: 15 holes long, 7 holes wide, with 2 cross beams.
+d4927f|15-hole beam ×2, 7-hole beam ×4, pin ×8
+23646a|Lay two 15-hole beams horizontally with 5 holes between them.
+4a9b62|These are the left and right sides of the body. Wheels will go outside them later.
+a27f9b|Place two 7-hole beams vertically over the ends to form the outer frame.
+662753|7 holes is one more than the gap between the long beams, so both ends overlap on holes.
+e1ba7f|Insert pins in the four corners.
+e39050|At least 1 pin per corner. Add another for extra strength.
+128a09|Add two cross beams at the 6th and 11th holes from the left, pinned at both ends.
+a3b3a0|Leave a 4-hole gap between the cross beams. Motors go there next.
+afb20c|There are exactly 4 holes between the two cross beams.
+a96156|Frame is 15 holes long and 7 wide
+34a1be|The gap between the cross beams is exactly 4 holes
+51b064|It does not twist or loosen when lifted
+53e786|Add motors and wheels
+ee22ff|Build a differential drive: one motor per side, each with a wheel.
+3e502c|The chassis from before, motor ×2, wheel ×2, caster (or skid) ×2, pin ×4
+8aa7bb|Place two motors in the gap between the cross beams, one near each side, output shafts facing outward.
+758196|The motor shafts must poke out past the body so wheels can attach.
+cdc0b3|Pin each motor to the cross beams with 2 pins.
+057420|Motors are among the heaviest parts. If they are loose, the robot will shake.
+b630d2|Mount 1 wheel on each side, locked onto the motor shaft.
+08d9ee|Wheels must be the same size and position, or the robot veers to one side.
+6d507d|Put 1 caster (or skid) at the front and rear so the body does not tip.
+9b3738|They only support the body and do not drive. The less friction the better.
+c12347|When I push the robot forward, the casters roll freely.
+c207f3|Both wheels are the same size and symmetric
+66354b|Both casters touch the ground and the body is level
+d7668a|Pushed straight by hand, the wheels turn freely without catching
+f96ed2|Brain, battery and wiring
+0af8ac|Put the Brain at the rear, the battery at the lowest point, and connect the Smart cables.
+82bb1c|Chassis and drive, Brain ×1, battery ×1, Smart cable ×2, pin ×4
+8dc3bd|Place the battery between the two motors at the lowest spot.
+d60948|Keep heavy parts low and central so the robot resists tipping when turning or stopping (center of gravity).
+ceb3e4|Fix the Brain to the rear frame with the screen facing up.
+76fb1b|Keep the screen and buttons reachable and the USB port unblocked.
+8751ff|Connect Smart cables: Brain port 1 and port 2 to the left and right motors.
+a66e2e|Remember the port numbers. The VEXcode device setup must match the ports you used.
+e5e2bd|I connected the left motor to port 1 and the right to port 2 (or wrote down my own wiring).
+132066|Tidy the cables with ties or clips, away from the wheels.
+8e4ecc|Cables caught in wheels are the most common beginner failure.
+9d3648|The battery is at the lowest, most central spot
+53b63b|Brain screen faces up and buttons are reachable
+962b48|Cables are away from the wheels and not too tight
+5a4358|Geared-down arm
+4721ac|Drive a 36-tooth gear with a 12-tooth gear to make a strong arm (side view).
+ffb7f4|Motor ×1, 12-tooth gear ×1, 36-tooth gear ×1, beams, shaft, pins
+cc4ce4|Build the base first: a 10-hole beam on the bottom and a 4-hole beam standing up as the post.
+b08990|The post must be sturdy. It carries all the arm's force.
+e8e368|Fix the motor on the left of the base, shaft facing right.
+c75875|Side view: we look from beside the robot, so the motor lies flat.
+3e77f3|Put the 12-tooth gear on the motor shaft.
+9c678a|A small gear driving a big gear means gearing down.
+e9c9cc|Put the 36-tooth gear on the shaft at the top of the post and mesh it with the small gear.
+ee04fd|The teeth should mesh but not be jammed, so it turns smoothly.
+478ddc|Turn the small gear. The big gear turns smoothly the opposite way.
+b3f2ae|Fix the arm beam to the 36-tooth gear, pointing upward.
+396e3b|The arm turns with the big gear. A longer arm is harder to lift, so we gear down to gain strength.
+9b73f6|Work it out: when the small gear turns 3 times, how many turns does the arm make?
+59a74f|Turns = 3 × 12 ÷ 36 = 1. Speed is 3 times slower and force is 3 times larger.
+1e6f1c|I turned it 3 times and the arm turned exactly once.
+2933db|The small gear has 12 teeth and the big gear 36
+911ace|3 turns of the small gear give 1 turn of the arm
+a49c9d|Pushing the arm by hand does not make the gears skip teeth
+1001ea|Rubber-band claw
+33ce2e|Build a passive claw: it opens when pushed onto an object and a rubber band squeezes it shut (top view).
+71324e|5-hole beam ×1, 3-hole beam ×2, pin ×2, rubber band ×2
+8fbb06|Place a 5-hole beam upright as the palm.
+20e86f|The palm will attach to the front of the arm later.
+fb2e86|Place a 3-hole beam above and below as fingers, one end lined up with a palm hole.
+91a173|The fingers must swivel around the pin, so do not press it too tight.
+4e3079|Use 1 pin as a hinge to attach each finger to the palm without locking it.
+5a40cf|Loose is correct: it must move like a finger joint.
+014810|Use a rubber band to pull the two fingertips together.
+badf39|The rubber band is a spring: push it open and it snaps back when released.
+64e3cc|Spread the fingers by hand. When released, they close by themselves.
+b724bc|The fingers swivel on the pins without sticking
+1335cf|The rubber band holds a small soft block
+0210ab|After spreading and releasing, the claw returns by itself
+95954b|Putting it together: Xiaoyu One
+225627|Combine the chassis, drive, brain, arm and claw into one complete practice robot.
+477138|The parts from earlier levels, bumper switch ×1, arm module (motor and gears), rubber-band claw
+cf4825|First assemble the chassis, motors, wheels and Brain (the result of levels 3 to 5).
+be6356|Did every level pass its check? A loose part here gets harder to find later.
+6001d0|Fix the arm module on the front frame: a motor with a 12:36 gear pair.
+c3e6a4|The arm's weight is at the front. Make sure the Brain at the rear balances it.
+2fe687|Mount two parallel arm beams reaching forward.
+a1842d|Two parallel beams twist less than one.
+97fd1b|Attach the rubber-band claw to the front of the arm.
+d5fc47|The lighter the claw, the less effort the arm needs.
+1d2c6e|Mount a bumper switch on the front and connect it to Brain port 3.
+b7139f|Switch
+401e74|The bumper switch lets the robot know it hit something. You will use it when coding.
+b2e6be|I connected the bumper switch to port 3 (or wrote down my own wiring).
+8be996|Lift the whole robot and inspect every screw, pin and cable.
+ee6c51|Pre-match inspection is exactly this. Make it a habit.
+ab5c40|The body is level and both casters touch the ground
+9c21f9|The arm lifts smoothly and the claw does not touch the wheels
+b5412c|All Smart cables and the switch cable are tidied
+6f544f|I can point at the robot and say what each part is for
+f0f78b|{n} teeth
+272642|{t}, step {n} diagram
+a7e2ea|{n}-hole beam
+47dfe2|Pin
+790e2d|Diagonal beam
+cf1336|Wheel
+8ae3fc|{n}-tooth gear
+85b8e4|Caster
+78a83c|Rubber band
+2f8ca3|Bumper switch
+fd25e4|Smart cable
+1944d4|🧱 Build Academy
+c8fec8|Start from one beam and one pin, get a little harder each level, and finish with a complete practice robot, Xiaoyu One. Every step has a diagram. Follow along and tick the checks.
+f4cda6|Completed {a} / {b} levels
+a3b161|Continue: {t} ▶
+007377|Start: {t} ▶
+79f790|🎉 All done! You built a complete robot.
+3188e2|About {m} min · {s} steps
+b88bcc|About these diagrams:
+35591d| These are schematic drawings on a 0.5-inch hole grid, not official instructions. Your kit parts may differ in length. Use the closest ones and go by hole count. For the official Hero Bot guide, see Resources.
+46b402|Build Academy
+66c5dc|🛠️ Hands-on Build Challenges
+110386|New in this step
+b50403|Already done
+32bbe9|Step {n}
+308127|Step {a} / {b}
+bce87a|This step uses:
+f14c25|Done, go to the check ▾
+8a02d9|🟢 Level passed!
+ff4642| Remember to take a photo and save it in your notebook.
+dd854d|Next level: {t} ›
+80ee8b|Back to course map
+095304|Tick every item to pass.
+52510f|✅ Hands-on check
+43ff54|🎉 Build level passed!
+0e3a0d|‹ Course map
+07f5f8|Level {n}: {t}
+affedb|{g} · about {m} min
+4ab079|Prepare:
+9e05e6|Parts in this level: 
+d8d3a0|Want to build the official Hero Bot Flop? See the official 3D instructions ↗
+503614|2D view
+82d6c6|3D view
+0aab64|Exploded view
+fb6a83|💥 Explode
+360cc7|Show all steps
+e76114|Auto-rotate
+968f1d|Collapse
+41f099|Expand all
+4a33ad|Drag to rotate, scroll or pinch to zoom. Bright blue parts are new in this step. Pull the explode slider to see how each layer stacks.
+652973|3D is unavailable. Please use the 2D view.
+d92fff|🔗 Official builds (for the real instructions)
+23c3ea|The official library has 3D and PDF instructions. Our levels map to it like this:
+999923|Levels 3 to 5
+8c0d75| ≈ official BaseBot (2-motor drivetrain)
+eed104|Level 6
+fdce56| ≈ official M.A.D. Box (gear ratios: torque and speed)
+257459|Levels 7 and 8
+e8c933| ≈ official Simple Clawbot / Clawbot (arm and claw)
+c41c25|Open the official VEX IQ build library ↗
+e8ede2|Arm motor
+b7b92a|Build the robot skeleton: 16 holes long, 13 wide, with 4 cross beams.
+b354d3|16-hole beam ×2, 13-hole beam ×6, pin ×12
+6e956a|Lay two 16-hole beams horizontally with 11 holes between them.
+d7f0f0|Place two 13-hole beams vertically over the ends to form the outer frame.
+112bef|13 holes = the 11-hole gap plus 1 hole for each long beam, so both ends overlap on holes.
+a5f53b|Add 4 cross beams (13 holes) at the 3rd, 8th, 11th and 14th holes from the left, pinned at both ends.
+efd385|The rear two (3 and 8) will support the battery and Brain. The front two (11 and 14) support the motors.
+1f7c5f|All four cross beams are pinned at both ends.
+060e38|The frame is 16 holes long and 13 wide
+59835a|The four cross beams are at holes 3, 8, 11 and 14
+048dd7|The chassis from before, motor ×2, wheel ×2, caster (or small wheel) ×2, pin ×4
+b16969|Place two motors on the front two cross beams, one on the left and one on the right, output shafts facing outward.
+b600e4|Put 1 small wheel (or caster) on each rear side so the body does not tip backward.
+24748d|When I push the robot forward, the small wheels roll freely.
+4ab71e|Both rear small wheels touch the ground and the body is level
+430cce|Stack the battery and Brain at the rear and connect the Smart cables.
+fb98d5|Place the battery on the rear two cross beams, centered on the chassis.
+3f4563|Stack the Brain on top of the battery, screen facing up.
+e7a94a|The parts from earlier levels, 8-hole beam ×2, 9-hole beam ×2, bumper switch ×1, arm motor with 12:36 gears, rubber-band claw
+32788b|Extend 2 eight-hole beams from the front to serve as the arm base.
+f2041e|Pin the extension beams firmly to the chassis. The arm's weight rests here.
+65a10b|Mount the arm motor and the 36-tooth gear on the extension beams (the gear reduction from level 6).
+79920c|The arm's weight is at the front. Make sure the Brain and battery at the rear balance it.
+0a8e57|Mount two parallel 9-hole arm beams reaching forward.
+4d4a68|The body is level and both rear small wheels touch the ground
+ea5493|▶ Replay assembly animation
+f971fc|↕ Vertical explode
+716729|↔ Horizontal explode

@@ -1,0 +1,171 @@
+f6d4ee|Get your tools ready
+ba0161|Install VEXcode and learn the name of every part in the kit.
+348fa8|I know what the parts are called and can open VEXcode IQ.
+3b9421|VEXcode IQ (free)
+ead856|Download or open VEXcode IQ, the official coding app. You can use blocks or Python.
+79902f|VEX IQ (2nd gen) coding reference
+293569|When you forget a block or a Python command, look it up here.
+c3f479|This site's Site Guide
+6454f0|Read through how this website works first.
+091bd4|Play a game to learn the names of the parts in the kit.
+787b85|Go on a scavenger hunt through the parts to practice finding them.
+c27954|Use the official interactive parts poster to learn how parts work together.
+b1708d|This site's Parts and Kits encyclopedia
+493d70|This site has a 3D model of each part you can rotate.
+f17ef3|Build basics
+fe34b5|Build sturdy structures with beams and pins, and build your first robot.
+7af028|I can build structures that do not skew, and I built a BaseBot.
+675d16|This site's Build Academy, levels 1 to 3
+654663|Square frame, triangle bracing and rectangular chassis, one picture per step, with 3D.
+99c530|Use connectors to make different shapes and feel how structure works.
+0cbd4b|Build the tallest tower that does not fall.
+a1b324|Build a house and test whether it survives a big wind.
+d7996d|Build something that hangs off a desk edge and practice cantilever structures.
+da4bd0|Official Build Tasks: Speed Build 2.0
+181e8c|Build the fastest standard chassis first.
+55d279|Official Build Tasks: BaseBot
+5e1e90|The standard 2-motor chassis. Many activities use it.
+7cbead|Driving and first programs
+a03729|Write your first programs that drive the robot forward, back and around turns.
+6c13c4|I can make the robot travel a set distance and turn a set angle.
+df8e58|This site's Simulator
+967117|When you have no robot, practice blocks in the simulator first.
+ab8919|Write a program so the robot drives forward and backward by itself.
+c3c31e|Learn to turn the robot around.
+18e8dc|Practice left and right turns.
+6b1032|Practice stopping and going.
+4449c4|How many wheel turns equal how far the robot travels?
+d5e3f3|Write a program that drives a square.
+78d1b4|Turn the right angle to get around markers without knocking them over.
+412b33|Write a program that pushes cubes out of a square.
+e72f69|This site's Challenge Bank, first levels
+70608a|Practice again with our challenge questions.
+42d8b8|Driver control
+a4313f|Get good at driving with the controller. It is the base skill for competition.
+0dc3e5|I can steadily carry things to a target spot with the controller.
+0fbf42|Build a city, then drive around in it with the controller.
+25747d|Try four different controller setups and find the one that feels best.
+d7e622|See how fast you can move three cubes to a new place with the controller.
+d0d960|Drive through a cube maze with the controller.
+6cd722|Build a wall and defend your castle with the Clawbot.
+bdd603|This site's Control Lab
+d2634f|Joysticks, driving straight and PID. Tune interactively and watch the change.
+7e6b3a|Make the robot see and sense so it decides how to move by itself.
+0bf567|I can use distance, color, bumper and touch sensors to make the robot react automatically.
+fbecdd|Official Build Tasks: BaseBot with Sensors
+d6c7dd|Mount the four sensors on the BaseBot.
+a31885|Use the Touch LED to make a traffic-light program.
+4572a8|Use the Touch LED to send a secret message (Python version).
+6ab907|Use the Touch LED to make a code.
+1cb801|Use the Distance sensor to dodge cubes.
+793614|Move the robot like magic with the Distance sensor.
+7d24ea|Use the Optical sensor to go from cube to cube.
+1bdff6|Lead the robot with a flashlight.
+1fcea0|Solve a cube maze with the Bumper switch.
+883831|Write a program so the robot finds its way out of the maze by itself.
+a35a37|Write a program so the BaseBot knocks down cubes.
+480d76|Cover the whole golf course while avoiding the sand traps.
+aece76|Testbed: VEX IQ sensors
+ab8d1e|Build a test bench and study how each sensor works (official STEM Lab).
+04fbd4|Programming logic and Python
+e751f0|Learn decisions, loops and custom blocks, and start with Python.
+ddf06d|I can use if to make decisions and wrap repeated code into my own block.
+10eca7|Use operator blocks to make the robot decide.
+e733a9|Pass parameters and organize code with My Blocks.
+83d72f|Make a traffic-light game with Python.
+f33cbc|Use multiplication to shrink a model and practice Python math.
+eaf6ae|This site's Python Fill-in
+dc6d7b|Turn blocks into Python, one blank at a time.
+668f3f|VEX Python reference
+d038ca|Look up how to write each Python command, with examples.
+1da399|This site's Challenge Bank, advanced levels
+1f9b9e|Harder coding questions.
+c39472|Mechanisms and engineering
+47787a|Understand gears, tires and levers, and design your own mechanisms.
+390c0f|I can explain why I designed it this way and compare two designs with an experiment.
+be2a0a|This site's Build Academy, levels 4 to 8
+782e04|Motors and wheels, brain and battery, geared arm, claw and the full robot.
+c50cb9|M.A.D. Box (gear ratios)
+2ca667|See clearly how gear ratios affect force and speed (official STEM Lab).
+f4c57c|Grabber (scissor linkage)
+a2b572|Use scissor linkages to change the direction of motion (official STEM Lab).
+7c8553|Work out the pitch of gears and sprockets.
+670410|Test the grip of different tires.
+5b4353|Build a rubber-band powered car.
+e2de00|Ramp racers: study gravity and friction.
+a662a3|Pendulum experiment: study swing and time.
+4be180|Build a lunar rover with a wheel and axle.
+397c61|Build a claw mechanism.
+54bec7|Compare which direction (forward, lifting, reverse) moves objects faster.
+5097ae|Add a wagon to the BaseBot to carry a cube up a ramp.
+37d546|Official Build Tasks: Simple Clawbot / Clawbot
+d75303|Add a claw and an arm.
+7afebd|Official Build Tasks: passive mechanisms
+9f71c6|Fork, Spatula, Plow and more: carrying devices with no motor.
+043dd6|Complete mini projects
+bea309|Combine building, coding and strategy to complete the official mini competitions.
+88ab04|I can build a robot from scratch that completes a task and say how to improve it.
+018654|Use the Optical sensor to find and collect red cubes (official STEM Lab).
+6a797d|Design a Clawbot to carry cubes across the field (official STEM Lab).
+0cf7cf|Tell driver control from autonomous, then code the robot to sort and stack cubes (official STEM Lab).
+e25997|Use the Optical and Distance sensors to knock down castles (official STEM Lab).
+1e5028|Study mechanical advantage and center of mass to design the best puller (official STEM Lab).
+00fa71|Drive, choose wheels and add sensors for a team game (official STEM Lab).
+bac607|Build a mechanism that grabs, passes and shoots (official STEM Lab).
+9cef14|Space Adventure (activity series)
+cd6929|Explore a moon mission with five engineering mini tasks: moonbase, buggy, pulley and more.
+5c40c8|Competition basics
+90e215|Follow the official seven sessions to get ready for your first competition.
+241d41|I know the rules, have my own strategy and can complete a full match.
+e83a14|Competition 101, session 1: Team up
+5f67f8|Meet this season's game, set team rules and goals.
+091f7f|Competition 101, session 2: Build your first robot
+e9b77a|Build this season's Hero Bot, Flop, step by step.
+7a9a10|Competition 101, session 3: Drive your robot
+4c8b45|Try different controller setups on the field.
+da9364|Competition 101, session 4: Create your first strategy
+29282d|Practice scoring, collect data and make a strategy.
+8b03ff|Competition 101, session 5: Improve your robot
+0bcde5|Improve the design with small changes, again and again.
+5aec58|Competition 101, sessions 6 and 7: Prepare for and reflect on a competition
+e2485f|Practice before the event and reflect afterward (find Sessions 6 and 7 on the course home page).
+e597be|This season's Game Manual
+7e050f|The official rules. The link always points to the latest version (currently v2.1). Read it before competing.
+39b56a|Official rules Q&A
+fe2ab8|When a rule is unclear, official Q&A answers are as binding as the manual.
+0b06d7|Official Build Tasks: Flop and field assembly
+01f5f7|Official 3D build instructions for the robot and the field.
+41e221|This site's Compete section
+72709b|Robot Skills, English terms and interview practice.
+6bd327|Engineering notebook and interview
+550448|Turn ideas, tests and improvements into an engineering notebook and explain them to judges.
+ff859c|My notebook has problems, ideas, tests and improvements, and I can describe my robot in English.
+f7c4b3|Digital engineering notebook templates (official, free)
+a72f4b|Google Slides or PowerPoint templates plus parts images you can paste in.
+31281a|Getting started with engineering notebooks (VEX Library)
+74f407|The official guide to what a notebook should contain.
+21baf1|Engineering notebooks as a learning tool
+bb4c03|For coaches and parents: how to guide a child to write one.
+5457a6|Judging interview rubric (official)
+3d651d|See what judges ask and how they score, and practice by yourself.
+8ba741|This site's Engineering Notebook
+f5fef7|This site teaches you to write one and can store photos.
+f96e9d|This site's Mock Interview
+4deb85|Practice answering judges' questions in English.
+3adc52|Official single-page activity
+8478cf|Official STEM Lab
+e29d63|Official resource
+f96c36|Feature on this site
+9f5f2c|Stage complete: {n}
+558cc7|Open
+5aa512|Go
+17dad4|By the end you will:
+a0f43b|Official Self-Study Map
+44be58|Official free VEX resources arranged into 10 stages, from learning the parts all the way to competition and engineering notebooks. Go stage by stage in order and tick each item when done. All pictures and lessons live on the official site. Tap Open to go there.
+e91783|Completed {a} / {b} items
+5146b2|Next up:
+296cbd|All done! You have finished the official self-study map.
+8a606c|How to study each item:
+ab0870|1. Read it once. 2. Do it with your hands. 3. Record the result in your engineering notebook. 4. Try the official Level Up challenge. It is fine if you get stuck. Go back to the previous stage.
+60f9c7|Note:
+809f3a|These come from the official site, mostly in English, and the site may change. If a link does not open, tell a parent or coach. Only content that works with VEX IQ 2nd gen (2nd-gen Brain) is included.

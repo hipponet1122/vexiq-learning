@@ -1,0 +1,117 @@
+a8b0c2|All
+ec032b|Starter chassis
+9fc352|Claw robots
+6bb2d1|Passive mechanisms
+0b56b0|Competition robots
+f865a8|Fields and inspection
+aa0371|Quick-build chassis
+1249cd|Build a standard drivable chassis as fast as you can. Great for a first hands-on feel.
+b04043|Education kit
+30fb8c|After building, time yourself. Without looking at the instructions, can you beat your first time by 5 minutes? Record both times in your notebook.
+759f38|Standard 2-motor chassis
+75338b|The most basic robot that drives forward, backward and turns. Many other robots start from it.
+a89b6f|AI Vision Sensor mount 3D
+3d6dea|AI Vision Sensor mount PDF
+13dfb0|Program it to drive 1 meter straight and stop. Measure how far it really went. The error should be under 5 cm.
+d6fb08|Chassis with sensors
+0c8a91|Add the Touch LED, Optical sensor, Distance sensor and Bumper switch to the BaseBot.
+5cbe9d|Coding task: drive forward and stop when the Distance sensor sees something within 20 cm, and print the distance on the screen.
+cc387f|Simple claw robot
+a8f50b|Add a claw to the BaseBot so it can pick up and put down objects.
+b3dc54|Carry 3 small objects from one side of the table to the other and time it. Think about how to keep them from dropping.
+418e5d|Arm and claw robot
+72cbf3|Add an arm and a claw to the BaseBot so it can lift things up and put them down.
+9c8d22|Raise the arm to the top and lower it 10 times. Watch for motor skipping or shaking. Then try placing an object on a box taller than the robot.
+9044d8|Claw robot with sensors
+cd4e2c|Add four sensors to the Clawbot so it can look before it acts.
+84d20e|Coding task: use the Distance sensor to stop 5 cm in front of an object, then pick it up yourself.
+e4707a|Gear ratio experiment box
+c0d696|See clearly how gear ratios change force and speed.
+2b5855|Try different gear combinations. Turn the input shaft 10 times and count how many times the output turns. Fill in a table and compare it with the gear ratio formula in our Mechanisms page.
+9a76e9|Fork
+aac65e|A passive mechanism made of two beams for pushing and sweeping objects. Attach it to an already-built robot.
+48e1d8|Attach it to a BaseBot and push an object into a target zone. See how robot speed affects the result.
+7b748d|Spatula
+87e288|A passive mechanism with two beams that scoops objects from the ground.
+0f9445|Attach it to a robot and try scooping a flat object off the field. Think about what angle to the ground works.
+b7330e|Fork plus spatula
+0a9c5c|Has both a fork and a spatula, so it can lift and push at once.
+2c8feb|Compare fork only, spatula only, and both together. Which moves 3 objects fastest? Record it in your notebook.
+d1e961|Wheel grabber
+2e22a6|A passive mechanism that carries objects using the friction of tires.
+077ed3|Think: why can a tire hold an object? Try a different surface and compare. Write the result in your notebook (friction).
+32ce49|Plow
+6bf112|A wide pusher that moves many objects in one direction at once.
+a2973c|Push 5 objects into a target zone at once. Record how many times it works and think of ways to improve.
+963bb2|Drawing robot
+082fed|Add a pen holder to the BaseBot so it draws its path on paper. Needs the separate Linear Motion Pack.
+fc3488|Extra kit
+1d02ef|Linear Motion Pack (official store)
+db4213|Program it to draw a square. Measure the four sides and four angles and find where the error comes from.
+c3eae1|Throwing robot (earlier season)
+71e19c|An early-season Hero Bot with PDF instructions only.
+cb6478|Competition kit
+b98879|After building, measure how far it throws an object. Change one thing (for example the number of rubber bands) and measure again.
+8a141e|Snapshot competition robot
+cd1a56|The Hero Bot of the 2022-23 season. The official site has videos on how to modify it.
+ef52f6|Video: Introduction to Snapshot
+ba1435|Video: Modifying Snapshot
+846715|Watch the official video on modifying Snapshot, list 2 things you would change, and explain why.
+aa936d|Byte competition robot
+d930fc|The Hero Bot of the 2023-24 season. The instructions come in two parts.
+e69837|3D instructions part 2
+319611|Article: Coding Byte
+5013ff|Build it in two sessions (one per part), do a lift-and-inspect check after each, and read the Coding Byte article to write a driver-control program.
+30c9a5|Swish competition robot
+55061c|The Hero Bot of the 2024-25 season.
+fdfb5c|After building, do a full inspection of size, parts and wiring, ticking each item on our checklist.
+a0e6b0|Huey competition robot
+4efd1d|The Hero Bot of the 2025-26 Mix & Match season, with a parts list to check against.
+b7209a|Parts list (Google Sheets)
+f3740e|Before you start, check every part against the parts list and write down anything missing.
+9aecb0|Flop competition robot (current season)
+7a6648|The Hero Bot of the 2026-27 Level Up season. Session 2 of the official Competition 101 course builds it.
+405280|Competition 101: VEX IQ Level Up (official course)
+3870ee|VEX IQ Competition Kit (official store)
+8f64c4|Build it in stages following the official course, take a photo at the end of each stage and save it in your notebook, then drive a lap.
+c203dd|2026-27 Level Up field assembly
+1c3d20|How to build the current season's competition field.
+f1d5fc|Field kit
+3100f8|Level Up full field element kit (official store)
+0a5c4a|After building the field, measure it and compare with the numbers in the game manual.
+f52dfd|2025-26 Mix & Match field assembly
+5cde44|How to build last season's competition field.
+987ec2|Think about how it differs from the current field and list 3 differences.
+7b7f02|2024-25 Rapid Relay field assembly
+7dc03f|The 2024-25 season field.
+323c38|Look at the pictures and say where each scoring element sits on the field.
+af17d6|2023-24 Full Volume field assembly
+c04b90|The 2023-24 season field.
+18b9f5|Robot sizing gauge
+6d6409|How to make the gauge used to check a robot's size before a match.
+0525a5|DIY
+b33e26|After building the gauge, check whether your robot (in its compact state) passes.
+7dd8e3|Follow the official steps with no skipped steps
+8f1e42|Every pin is pushed all the way in and nothing is loose
+c0dea3|Lift the whole robot and check there are no leftover parts
+99a7bd|The challenge task is done and the result is in my notebook
+6fad89|Start this one
+ec26db|Official build task complete!
+4b71d1|First tap 3D instructions above and follow the official steps one by one.
+445c9c|If a step is unclear, switch to the PDF or zoom in on the picture.
+89df85|After building, do the challenge task below, then tick the checklist.
+869fb7|Challenge task:
+0713c3|3D instructions
+f22b89|PDF instructions
+a35017|Difficulty
+3dbb51|About {m} min
+1faf9e|No matching tasks.
+5aacd9|Search: BaseBot, Clawbot, Flop...
+4a74cf|Search
+bc49de|📚 Official Build Tasks
+b929f5|Every official robot is one task: open the link to see the 3D or PDF steps on the official site, build it, then come back for the challenge task and the checklist. All pictures and instructions stay on the official site. This site only holds the tasks and checklists.
+4a9cd2|Completed {a} / {b} tasks
+20c75d|Open the official VEX IQ build library
+f25eb1|Suggested order:
+0284c5|Speed Build, BaseBot, Simple Clawbot, Clawbot, passive mechanisms, then competition robots. More stars means harder.
+3b5228|Official Build Tasks

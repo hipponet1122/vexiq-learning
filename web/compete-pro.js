@@ -28,17 +28,19 @@
     function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
     window.addEventListener('hashchange', stopTimer, { once: true });
 
+    let actx = null;
     function beep(freq) {
       try {
         const AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return;
-        const ctx = new AC();
-        const osc = ctx.createOscillator();
-        const g = ctx.createGain();
+        actx = actx || new AC();
+        if (actx.state === 'suspended') actx.resume();
+        const osc = actx.createOscillator();
+        const g = actx.createGain();
         osc.frequency.value = freq || 660;
         g.gain.value = 0.08;
-        osc.connect(g); g.connect(ctx.destination);
-        osc.start(); osc.stop(ctx.currentTime + 0.14);
+        osc.connect(g); g.connect(actx.destination);
+        osc.start(); osc.stop(actx.currentTime + 0.14);
       } catch (e) { /* ignore */ }
     }
 
@@ -174,6 +176,7 @@
     cv.addEventListener('pointerdown', down);
     cv.addEventListener('pointermove', move);
     window.addEventListener('pointerup', up);
+    window.addEventListener('hashchange', () => window.removeEventListener('pointerup', up), { once: true });
 
     const penBtns = [
       ['#0284c7', '🔵 我方路線'],

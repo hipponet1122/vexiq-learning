@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>VEX IQ 自學網站 — 分享介紹</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 20mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "PingFang TC", "Heiti TC", "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif;
+    color: #1c2430;
+    line-height: 1.6;
+    font-size: 11.5pt;
+    margin: 0;
+  }
+  .cover {
+    min-height: 240mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    background: linear-gradient(135deg, #1a2a6c 0%, #2c6fd1 55%, #4aa8ff 100%);
+    color: #fff;
+    padding: 30mm 20mm;
+    border-radius: 6px;
+    page-break-after: always;
+  }
+  .cover .tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 999px;
+    padding: 4px 14px;
+    font-size: 10.5pt;
+    margin-bottom: 18px;
+  }
+  .cover h1 { font-size: 34pt; margin: 0 0 8px; line-height: 1.25; }
+  .cover h2 { font-size: 14pt; font-weight: 400; margin: 0 0 30px; opacity: .92; }
+  .cover .meta { font-size: 10.5pt; opacity: .85; margin-top: 40px; }
+  .cover .robot { font-size: 60pt; margin-bottom: 10px; }
+
+  section { page-break-inside: avoid; margin-bottom: 26px; }
+  h2.section-title {
+    font-size: 17pt;
+    color: #1a2a6c;
+    border-left: 6px solid #2c6fd1;
+    padding-left: 10px;
+    margin: 0 0 14px;
+  }
+  h3.sub {
+    font-size: 12.5pt;
+    color: #1a2a6c;
+    margin: 18px 0 6px;
+  }
+  p { margin: 0 0 10px; }
+  ul { margin: 0 0 10px 0; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  .pill-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 16px; }
+  .pill {
+    background: #eef3fc; color: #1a2a6c; border-radius: 999px;
+    padding: 4px 12px; font-size: 10pt; border: 1px solid #c9d9f2;
+  }
+  .quote {
+    background: #f3f6fc; border-left: 4px solid #2c6fd1;
+    padding: 10px 14px; border-radius: 4px; font-size: 10.8pt; color: #2a3850;
+    margin: 10px 0 16px;
+  }
+  .shot {
+    margin: 14px 0 20px;
+    page-break-inside: avoid;
+  }
+  .shot img {
+    width: 100%;
+    border: 1px solid #d7dfee;
+    border-radius: 8px;
+    display: block;
+  }
+  .shot .cap {
+    font-size: 10pt;
+    color: #51607a;
+    margin-top: 6px;
+  }
+  .shot .cap b { color: #1a2a6c; }
+  .grid2 { display: flex; gap: 16px; }
+  .grid2 .shot { flex: 1; }
+  table.info { width: 100%; border-collapse: collapse; font-size: 10.5pt; margin: 8px 0 16px; }
+  table.info td, table.info th { border: 1px solid #d7dfee; padding: 6px 10px; text-align: left; }
+  table.info th { background: #eef3fc; color: #1a2a6c; }
+  code, pre {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    background: #0f1830; color: #cfe0ff;
+    border-radius: 6px;
+  }
+  pre { padding: 12px 14px; font-size: 9.5pt; overflow-x: auto; margin: 8px 0 16px; }
+  .cta {
+    background: #eef3fc; border: 1px solid #c9d9f2; border-radius: 10px;
+    padding: 16px 18px; margin: 10px 0 18px;
+  }
+  .cta a { color: #1a2a6c; font-weight: 600; }
+  a { color: #2c6fd1; text-decoration: none; }
+  footer.page-footer {
+    font-size: 9.5pt; color: #8c99b3; text-align: center; margin-top: 30px;
+  }
+  .license-row { display: flex; gap: 10px; font-size: 10pt; color: #51607a; }
+</style>
+</head>
+<body>
+
+<!-- 封面 -->
+<div class="cover">
+  <div class="robot">🤖</div>
+  <div class="tag">非官方自學專案 · 開源 · 歡迎一起改進</div>
+  <h1>VEX IQ 自學網站</h1>
+  <h2>陪孩子一步步學機器人 — 機構、物理、數學，都藏在積木裡</h2>
+  <div class="meta">
+    分享介紹　·　2026<br>
+    開源專案　·　想要原始碼自己架一份，歡迎跟我要
+  </div>
+</div>
+
+<!-- 緣起 -->
+<section>
+  <h2 class="section-title">這個網站是怎麼來的</h2>
+  <p>
+    一開始只是想陪自己身邊的小朋友把 VEX IQ 弄懂：題目為什麼這樣問、程式為什麼這樣轉彎、
+    為什麼教練說「三角形比較穩」。網路上的資源大多需要教練在旁邊帶，或是要先報名課程才摸得到完整教材，
+    對很多沒有教練、沒有上補習班、只是單純想自己摸索的小朋友來說，門檻其實不低。
+  </p>
+  <p>
+    所以就動手做了這個網站：先用一份定位測驗找出孩子現在的程度，再依照程度出題、教組裝、教積木程式、
+    教怎麼寫工程筆記，還做了一個網頁模擬器，讓孩子不用真的架好機器人也能先驗證自己的程式邏輯對不對。
+    目標很單純——讓更多對機器人、機構、程式有興趣的小朋友，不管家裡有沒有資源請教練，都能自己一步步學起來，
+    也有能力真正站上比賽的舞台。
+  </p>
+  <div class="quote">
+    這是個<b>非官方</b>的自學專案，與 VEX Robotics、Innovation First 或 REC Foundation 都沒有關係；
+    純粹是想把這套陪孩子自學的方法做出來、分享出去。
+  </div>
+</section>
+
+<!-- 核心理念 -->
+<section>
+  <h2 class="section-title">網站想做到什麼</h2>
+  <div class="pill-row">
+    <span class="pill">自適應出題</span>
+    <span class="pill">防鬼打牆學習法</span>
+    <span class="pill">網頁模擬器</span>
+    <span class="pill">工程筆記教學</span>
+    <span class="pill">比賽專區</span>
+    <span class="pill">中英雙語</span>
+    <span class="pill">手機／平板友善</span>
+  </div>
+  <ul>
+    <li><b>自適應出題</b>：先做定位測驗抓程度，再依熟練度出題、錯題自動回補，不會的題目直接說「我還不會」也不扣分。</li>
+    <li><b>防鬼打牆</b>：答錯先給提示再試一次；連續答錯會跳出重點小抄；每回合結束可以專練類似題，不會卡在同一題上。</li>
+    <li><b>網頁模擬器</b>：照 VEXcode IQ Blocks 的積木做了一個網頁版模擬器，可以拖積木、看程式碼（Python／C++）、
+      跑模擬，連敗時還會逐步給提示——不用真的有機器人在手上，也能先把邏輯練對。</li>
+    <li><b>工程筆記</b>：教孩子怎麼寫「為什麼這樣設計、測試結果如何、怎麼改進」，這正是比賽評審真正在意的思考過程。</li>
+    <li><b>比賽專區</b>：當季規則整理、得分規劃器、技能賽記錄、英中術語卡、面談練習，一次備齊。</li>
+  </ul>
+</section>
+
+<!-- 功能截圖 1 -->
+<section>
+  <h2 class="section-title">功能導覽</h2>
+
+  <div class="shot">
+    <img src="../image/01_home.jpg" alt="首頁">
+    <div class="cap"><b>首頁</b>：一登入就知道第一步要做什麼——先做定位測驗，或直接看「起步任務」七個小步驟。</div>
+  </div>
+
+  <div class="shot">
+    <img src="../image/02_placement_quiz.jpg" alt="定位測驗">
+    <div class="cap"><b>定位測驗</b>：先找到孩子現在的程度，不用從頭學起；不會的題目可以直接說「我還不會」，不扣分。</div>
+  </div>
+
+</section>
+
+<section>
+  <div class="shot">
+    <img src="../image/03_challenges_list.jpg" alt="挑戰題庫（除錯偵探）">
+    <div class="cap"><b>挑戰題庫 · 除錯偵探</b>：系統先放好一段藏了 bug 的程式，讓孩子進模擬器抓兇手、練習除錯能力——
+      這正是實際比賽現場最常遇到的情境。</div>
+  </div>
+
+  <div class="shot">
+    <img src="../image/04_simulator.jpg" alt="網頁模擬器">
+    <div class="cap"><b>網頁模擬器</b>：拖積木、設定場地、按 RUN 看機器人怎麼走，勾選「顯示參考路線」還能直接比對
+      自己的路線跟正確答案差在哪——不用真的架機器人，先把邏輯驗證對。</div>
+  </div>
+</section>
+
+<section>
+  <div class="shot">
+    <img src="../image/05_notebook.jpg" alt="工程筆記教學">
+    <div class="cap"><b>工程筆記教學</b>：把工程筆記想成「機器人的日記＋科學實驗報告」，教孩子為什麼每個設計決定
+      都要說得出理由——這也是比賽評審真正會看的地方。</div>
+  </div>
+
+  <div class="shot">
+    <img src="../image/06_competition_zone.jpg" alt="比賽專區">
+    <div class="cap"><b>比賽專區</b>：當季規則、技能賽練習、英中術語卡、面談練習、學習資源，把「機器人能力」
+      和「表達能力」一起練起來。</div>
+  </div>
+</section>
+
+<section>
+  <div class="shot">
+    <img src="../image/07_build_lesson_physics.jpg" alt="組裝教學：三角形結構">
+    <div class="cap"><b>組裝教學</b>：不只教怎麼拼積木，更教背後的原理——像這一課用「四邊形會歪、三角形不會歪」
+      講結構力學，先懂原理，再動手做小實驗驗證。</div>
+  </div>
+
+  <div class="shot">
+    <img src="../image/08_parent_dashboard.jpg" alt="家長頁">
+    <div class="cap"><b>家長頁</b>：家長或教練可以用唯讀帳號看到孩子本週練習時間、練習題數、累計正確率，
+      不用一直在旁邊盯著，也能掌握進度。</div>
+  </div>
+</section>
+
+<!-- 能學到什麼 -->
+<section>
+  <h2 class="section-title">能陪孩子練到哪些基礎能力</h2>
+  <table class="info">
+    <tr><th style="width:18%">領域</th><th>在網站裡怎麼練到</th></tr>
+    <tr><td>機構 / 結構</td><td>三角形穩定性、傳動與齒輪比、底盤設計——組裝教學用「動手做」小實驗驗證原理。</td></tr>
+    <tr><td>物理</td><td>力與摩擦力、距離與時間的關係（速度）、感測器判斷邏輯。</td></tr>
+    <tr><td>數學</td><td>角度計算（例如畫正三角形要轉 120°，不是 60°）、座標與比例、得分規劃器的計算策略。</td></tr>
+    <tr><td>工程思維</td><td>除錯偵探練「先找問題再修」；工程筆記練「測試－記錄－修正」的科學方法。</td></tr>
+    <tr><td>表達與臨場</td><td>英中術語卡、面談練習，讓孩子在正式比賽的評審面談前先練習過一輪。</td></tr>
+  </table>
+</section>
+
+<!-- 開源邀請 -->
+<section>
+  <h2 class="section-title">開源，歡迎一起參與</h2>
+  <p>
+    這個網站完全開源，程式碼採 <b>MIT 授權</b>，教學內容與題庫採 <b>CC BY-SA 4.0</b>。
+    網站本身沒有廣告、沒有第三方追蹤、不蒐集小朋友的個資，也刻意不被搜尋引擎收錄。
+  </p>
+  <div class="cta">
+    <div><b>想要自己架一份、給自己的孩子或社團用？</b></div>
+    <div style="margin-top:6px;">這個專案目前沒有公開放在網路上搜得到的地方，但只要你（或你認識的老師、教練、家長）
+      有在學 VEX IQ 的需求，歡迎直接跟我要這份開源專案的原始碼，拿回去自己部署成網站——完全免費，
+      程式碼與教學內容的授權方式見下方。</div>
+  </div>
+  <h3 class="sub">想參與可以怎麼幫忙</h3>
+  <ul>
+    <li><b>不用寫程式</b>：題庫審閱（檢查 138 題的答案與解釋）、抓錯字、提醒過時的規則，是目前最需要的幫忙。</li>
+    <li><b>想寫程式</b>：模擬器、.iqblocks 匯入、無框架純 JavaScript 前端，拿到原始碼後可以直接改。</li>
+    <li><b>老師／教練／家長</b>：換季更新、新增挑戰與組裝課程、無障礙體驗（平板／手機排版、對比度、鍵盤操作）都歡迎提意見。</li>
+  </ul>
+  <h3 class="sub">拿到原始碼後，怎麼自己架起來</h3>
+  <pre>pip install -r requirements.txt
+python3 make_seed.py        # 產生初始帳號
+DATA_DIR=./data python3 -m uvicorn server:app --port 8599
+# 打開 http://localhost:8599/</pre>
+  <p>也可以用 Docker 自架（<code>docker compose up -d --build</code>），細節會附在原始碼的 README 裡一起給你。</p>
+</section>
+
+<!-- 結尾 -->
+<section>
+  <h2 class="section-title">分享給更多需要的小朋友</h2>
+  <p>
+    如果你身邊也有正在學 VEX IQ、或單純對機器人、機構、程式有興趣的小朋友，歡迎把這個網站分享給他們。
+    希望不管家裡有沒有資源請教練、學校有沒有相關社團，孩子都能自己一步步把機構、物理、數學的基礎打好，
+    也有機會、有能力真正站上比賽的舞台。
+  </p>
+  <div class="cta">
+    <div><b>想要原始碼，或有任何問題？</b></div>
+    <div style="margin-top:6px;">非商業使用（自己架來給孩子、班級、社團或非營利用途使用）完全免費提供，
+      歡迎直接跟我聯絡：</div>
+    <div style="margin-top:8px; font-size: 12pt;">📧 <a href="mailto:elvis@mingchhun.com">elvis@mingchhun.com</a></div>
+  </div>
+  <div class="license-row">
+    <span>程式碼：MIT</span>
+    <span>·</span>
+    <span>教學內容與題庫：CC BY-SA 4.0</span>
+    <span>·</span>
+    <span>非官方專案，與 VEX Robotics／REC Foundation 無關</span>
+  </div>
+  <div class="license-row" style="margin-top:4px;">
+    <span>© 2026 Elvis Huang</span>
+  </div>
+</section>
+
+<footer class="page-footer">VEX IQ 自學網站 · 開源分享介紹 · © 2026 Elvis Huang · elvis@mingchhun.com</footer>
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+/* 主機遊戲介面風（深夜藍、發光對焦環、手把符號按鍵、獎盃彈窗）＋宇宙機器人吉祥物。
+   純外觀層，最後載入；移除這個檔案即可還原。符號 ✕○△□ 為通用幾何形狀。 */
+:root { --ps-night: #070c1a; --ps-blue: #2f8bff; --ps-glow: #5fd4ff; --sym-x: #1d5fd0; --sym-o: #c4343b; --sym-t: #1d8a5b; --sym-s: #b83d8f; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --sym-x: #6ea8ff; --sym-o: #ff7a80; --sym-t: #4fd39a; --sym-s: #ff8fd0; } }
+
+/* 頂欄：近黑夜藍＋底部細光 */
+.topbar { background: var(--ps-night); border-bottom: 1px solid rgba(95,212,255,.18); }
+.tab.on { border-bottom-color: var(--ps-glow); box-shadow: 0 6px 14px -8px var(--ps-glow); }
+.logo b { background: #fff; color: var(--ps-night); }
+@media (max-width: 760px) { .topbar .tabs-wrap { background: var(--ps-night); }
+  .topbar .tabs-wrap.can-scroll .tabs-arr.left { background: linear-gradient(90deg, var(--ps-night) 58%, transparent); }
+  .topbar .tabs-wrap.can-scroll .tabs-arr.right { background: linear-gradient(270deg, var(--ps-night) 58%, transparent); } }
+
+/* 對焦環：游標／鍵盤停在卡片上時放大並發光（像主畫面選遊戲） */
+@media (hover: hover) {
+  .tile[style*="--tc:"]:hover, .skill:not(.lock):hover { transform: translateY(-2px) scale(1.025); border-color: #fff; box-shadow: 0 0 0 2px var(--ps-blue), 0 10px 26px -6px rgba(47,139,255,.55); z-index: 1; position: relative; }
+}
+.tile[style*="--tc:"]:focus-visible, .skill:focus-visible { outline: 3px solid var(--ps-blue); outline-offset: 3px; }
+.tile[style*="--tc:"], .skill { transition: transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .2s, border-color .2s; }
+
+/* 主視覺：夜藍舞台＋發光＋吉祥物 */
+.hero { position: relative; overflow: hidden; background: radial-gradient(120% 140% at 85% 20%, #14306b 0%, var(--ps-night) 62%); color: #fff; border: 0; border-radius: 18px; padding: 28px 30px; min-height: 168px; }
+.hero h2, .hero p { color: #fff; position: relative; z-index: 1; } .hero p { color: #c3d3ec; }
+.hero > div:first-child { position: relative; z-index: 1; max-width: 62%; }
+.hero .btn.primary, .hero .btn { position: relative; z-index: 1; background: #fff; color: var(--ps-night); border-color: #fff; border-radius: 999px; padding-inline: 26px; box-shadow: 0 0 0 0 rgba(95,212,255,.6), 0 8px 22px -8px rgba(95,212,255,.7); }
+.hero .btn.primary:hover:not(:disabled) { background: #eaf4ff; }
+.astro-mascot { position: absolute; right: 28px; bottom: -6px; width: 122px; pointer-events: none; }
+.astro-mascot svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 0 18px rgba(95,212,255,.45)); }
+.astro-mascot .glow { opacity: .55; } .astro-mascot .eyes { animation: ps-blink 5s infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes ps-blink { 0%,94%,100% { transform: scaleY(1); } 97% { transform: scaleY(.12); } }
+.hero .btn { margin-right: 140px; }
+.astro-rescue { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 12px; max-width: 420px; }
+.astro-rescue i { width: 14px; height: 14px; border-radius: 5px 5px 4px 4px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); position: relative; }
+.astro-rescue i.on { background: #f4f6fb; border-color: #fff; box-shadow: 0 0 8px rgba(95,212,255,.8); }
+.astro-rescue i.on::after { content: ''; position: absolute; left: 3px; top: 4px; width: 8px; height: 4px; border-radius: 2px; background: var(--ps-glow); }
+@media (max-width: 760px) { .hero > div:first-child { max-width: 100%; } .astro-mascot { width: 84px; right: 14px; opacity: .9; } .hero .btn { margin-right: 0; width: auto; } .hero { padding-bottom: 96px; } }
+
+/* 答題選項：手把符號按鍵（✕ ○ △ □），原本的 A–D 仍保留給螢幕閱讀器 */
+.opts .opt .ol { font-size: 0; background: var(--paper); border-radius: 50%; width: 32px; height: 32px; }
+.opts .opt .ol::before { font-size: 1.1rem; font-weight: 900; line-height: 1; }
+.opts .opt:nth-child(1) .ol::before { content: '✕'; color: var(--sym-x); }
+.opts .opt:nth-child(2) .ol::before { content: '○'; color: var(--sym-o); }
+.opts .opt:nth-child(3) .ol::before { content: '△'; color: var(--sym-t); }
+.opts .opt:nth-child(4) .ol::before { content: '□'; color: var(--sym-s); }
+.opt:not(:disabled):hover { box-shadow: 0 0 0 2px var(--ps-blue); border-color: var(--ps-blue); }
+
+/* 提示改成獎盃彈窗：靠左下、深色膠囊、發光細邊 */
+.toast { left: 20px; right: auto; transform: none; background: var(--ps-night); color: #fff; border: 1px solid rgba(95,212,255,.45); border-radius: 999px; padding: 11px 22px 11px 48px; box-shadow: 0 0 0 1px rgba(0,0,0,.4), 0 10px 30px -6px rgba(47,139,255,.55); animation: ps-trophy .45s cubic-bezier(.2,.8,.2,1) both; }
+.toast::before { content: '🏆'; position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 1.25rem; }
+.toast.out { transform: translateX(-30px); }
+@keyframes ps-trophy { from { transform: translateX(-40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (max-width: 760px) { .toast { left: 12px; max-width: calc(100vw - 24px); } }
+
+/* 登入頁：夜藍背景＋星點 */
+.loginpage { background: radial-gradient(100% 90% at 50% 0%, #17387a 0%, var(--ps-night) 70%); }
+.lg-bg { display: block; background-image: radial-gradient(1.5px 1.5px at 20% 30%, #fff, transparent), radial-gradient(1.5px 1.5px at 70% 20%, #9fd8ff, transparent), radial-gradient(1px 1px at 40% 75%, #fff, transparent), radial-gradient(1.5px 1.5px at 85% 65%, #fff, transparent), radial-gradient(1px 1px at 12% 80%, #9fd8ff, transparent); opacity: .8; }
+.lg-bg i { display: none; }
+.lg-go { border-radius: 999px; box-shadow: 0 8px 22px -8px rgba(47,139,255,.8); }
+
+@media (prefers-reduced-motion: reduce) { .astro-mascot .eyes, .toast { animation: none !important; } }

@@ -188,6 +188,7 @@
   let sizeWarned = false;
   function checkStateSize() { try { if (!sizeWarned && JSON.stringify(st).length > 90000) { sizeWarned = true; toast('進度資料快滿了，請到「挑戰」刪掉用不到的自訂關卡，或請家長協助整理'); } } catch (e) { /* ignore */ } }
   async function saveState() {
+    if (!user || user.role !== 'learner') return;
     checkStateSize();
     try { await api('/api/answer', { state: st }); } catch (e) { toast('進度沒有存到：' + e.message); }
   }
@@ -565,14 +566,17 @@
   const NAV_GROUPS = [
     {
       id: 'learn', href: '#/', ic: '🏠', name: '學習',
-      routes: ['', 'plan', 'practice', 'start', 'skill', 'result', 'guide', 'workshop/wrongs'],
+      routes: ['', 'plan', 'practice', 'start', 'skill', 'result', 'guide', 'roadmap', 'workshop/wrongs'],
       items: [
         ['#/', '🏠', '首頁', ''],
         ['#/plan', '📅', '今日課表', 'plan'],
         ['#/practice', '✏️', '練習題', 'practice'],
-        ['#/workshop/wrongs', '🐛', '錯題道場', 'workshop/wrongs'],
-        ['#/start', '🚀', '起步任務', 'start'],
         ['#/guide', '🧭', '網站教學', 'guide'],
+      ],
+      more: [
+        ['#/workshop/wrongs', '🐛', '錯題道場', 'workshop/wrongs'],
+        ['#/roadmap', '🗺️', '官方自學地圖', 'roadmap'],
+        ['#/start', '🚀', '起步任務', 'start'],
       ],
     },
     {
@@ -582,19 +586,25 @@
         ['#/sim', '🖥️', '模擬器', 'sim'],
         ['#/challenge', '🏁', '挑戰題庫', 'challenge'],
         ['#/workshop/python', '🐍', 'Python 填空', 'workshop/python'],
+        ['#/import', '📤', '上傳存檔', 'import'],
+      ],
+      more: [
         ['#/pathplan', '🗺️', '路徑規劃', 'pathplan'],
         ['#/control', '🎛️', '控制實驗室', 'control'],
-        ['#/import', '📤', '上傳存檔', 'import'],
       ],
     },
     {
       id: 'hw', href: '#/build/parts', ic: '🔧', name: '硬體',
       routes: ['build', 'workshop', 'workshop/robot', 'workshop/troubleshoot'],
       items: [
-        ['#/build/parts', '🧩', '零件與套件百科', 'build/parts'],
+        ['#/build/course', '🧱', '組裝學院', 'build/course'],
         ['#/build', '🛠️', '實體組裝挑戰', 'build'],
-        ['#/build/lessons', '📘', '機構原理圖解', 'build/lessons'],
+        ['#/build/parts', '🧩', '零件與套件百科', 'build/parts'],
         ['#/workshop/robot', '🤖', '我的戰車', 'workshop/robot'],
+      ],
+      more: [
+        ['#/build/official', '📚', '官方組裝題庫', 'build/official'],
+        ['#/build/lessons', '📘', '機構原理圖解', 'build/lessons'],
         ['#/workshop/troubleshoot', '🩺', '故障急救箱', 'workshop/troubleshoot'],
       ],
     },
@@ -603,10 +613,12 @@
       routes: ['compete', 'arena3d', 'notebook'],
       items: [
         ['#/compete', '🏆', '比賽專區', 'compete'],
-        ['#/compete/board', '🤝', '策略白板', 'compete/board'],
-        ['#/compete/mock', '🎤', '面談模擬', 'compete/mock'],
         ['#/arena3d', '🏟️', '3D 練習場', 'arena3d'],
         ['#/notebook', '📓', '工程筆記', 'notebook'],
+      ],
+      more: [
+        ['#/compete/board', '🤝', '策略白板', 'compete/board'],
+        ['#/compete/mock', '🎤', '面談模擬', 'compete/mock'],
         ['#/compete/taiwan', '🇹🇼', '台灣賽事', 'compete/taiwan'],
       ],
     },
@@ -631,7 +643,7 @@
     const segs = location.hash.replace(/^#\/?/, '').split('/');
     const cur = segs[0] || '';
     const curSub = segs[1] || '';
-    const fullKey = (cur === 'build' && (curSub === 'parts' || curSub === 'lessons')) ? 'build/' + curSub
+    const fullKey = (cur === 'build' && (curSub === 'parts' || curSub === 'lessons' || curSub === 'course' || curSub === 'official')) ? 'build/' + curSub
       : (cur === 'compete' && (curSub === 'taiwan' || curSub === 'mock' || curSub === 'board')) ? 'compete/' + curSub
       : (cur === 'workshop' && curSub) ? 'workshop/' + curSub : cur;
     const isLearner = !!(user && user.role === 'learner');
@@ -659,7 +671,7 @@
         h('div', { class: 'vx-sm-grid' }, NAV_GROUPS.map((g) =>
           h('div', { class: 'vx-sm-col' },
             h('div', { class: 'vx-sm-title' }, g.ic + ' ' + g.name),
-            g.items.map(([href, ic, label, key]) => {
+            g.items.concat(g.more || []).map(([href, ic, label, key]) => {
               const on = fullKey === key || (key === '' && (cur === '' || cur === 'skill' || cur === 'result'));
               return h('a', {
                 class: 'vx-sm-link' + (on ? ' on' : ''), href, 'aria-current': on ? 'page' : null,
@@ -843,16 +855,21 @@
           h('div', { class: 'mbar' }, h('div', { style: 'width:' + Math.round(p * 100) + '%' })));
       }))));
     const tile = (href, ic, name, desc, c, sc) => h('a', { class: 'tile', href, style: '--tc:' + c + ';--ts:' + sc }, h('span', { class: 'ti' }, ic), h('span', { class: 'tnm' }, name), h('small', null, desc));
-    const tiles = h('div', { class: 'tiles' },
+    const coreTiles = h('div', { class: 'tiles' },
       tile('#/sim', '🖥️', '模擬器', '不用機器人也能試跑程式', '#77b2ff', '#5a85bb'),
       tile('#/arena3d', '🏟️', '3D 練習場', '3D 撿沙包投球＋計分音效', '#0ea5e9', '#0369a1'),
-      tile('#/pathplan', '🗺️', '路徑規劃器', '點路線自動生積木與 Python', '#10b981', '#047857'),
-      tile('#/control', '🎛️', '控制實驗室', 'PID、里程計、走直線互動調參', '#6366f1', '#4338ca'),
-      tile('#/challenge', '🏁', '挑戰題庫', '把程式實際跑在機器人上', '#f1ae34', '#b38136'),
-      tile('#/build/parts', '🧩', '零件與套件百科', '主機、遙控器、線材、橡皮筋圖解', '#ec4899', '#be185d'),
-      tile('#/build', '🔧', '實體組裝挑戰', '16 關動手實作＋拍照驗證', '#f2a579', '#b37b5e'),
-      tile('#/notebook', '📓', '工程筆記', '學會寫、也真的寫', '#f2cd16', '#b4982e'),
-      tile('#/compete', '🏆', '比賽專區', 'Robot Skills、英文術語、面談', '#5ecd98', '#4a9873'));
+      tile('#/build/course', '🧱', '組裝學院', '從一根梁到完整機器人，一步一圖', '#2f8bff', '#1d5fd0'),
+      tile('#/notebook', '📓', '工程筆記', '學會寫、也真的寫', '#f2cd16', '#b4982e'));
+    const moreTiles = h('details', { class: 'lessonbox', style: 'margin-top:10px' },
+      h('summary', null, '🧰 更多進階工具（7 個）'),
+      h('div', { class: 'body' }, h('div', { class: 'tiles' },
+        tile('#/challenge', '🏁', '挑戰題庫', '把程式實際跑在機器人上', '#f1ae34', '#b38136'),
+        tile('#/roadmap', '🗺️', '官方自學地圖', '10 個階段，一步一步自學完官方免費課程', '#f2a65a', '#b36a05'),
+        tile('#/build/parts', '🧩', '零件與套件百科', '主機、遙控器、線材、橡皮筋圖解', '#ec4899', '#be185d'),
+        tile('#/build', '🔧', '實體組裝挑戰', '16 關動手實作＋拍照驗證', '#f2a579', '#b37b5e'),
+        tile('#/pathplan', '🗺️', '路徑規劃器', '點路線自動生積木與 Python', '#10b981', '#047857'),
+        tile('#/control', '🎛️', '控制實驗室', 'PID、里程計、走直線互動調參', '#6366f1', '#4338ca'),
+        tile('#/compete', '🏆', '比賽專區', 'Robot Skills、英文術語、面談', '#5ecd98', '#4a9873'))));
     const dailyPuzzle = () => {
       const today = todayStr();
       if (st.dailyDone === today) {
@@ -886,7 +903,12 @@
       return wrap;
     };
     const guideEl = (VX.guide && VX.guide.homeCard) ? VX.guide.homeCard() : null;
-    $app.replaceChildren(shell(h('div', null, guideEl || top, st.done ? dailyPuzzle() : null, tiles, st.done ? h('div', { class: 'radarbox' }, radarSvg(domainAvg(st), DOMAINS.map((x) => x.short), DOMAINS.map((x) => x.stroke))) : null, maps), { rail: true, title: '首頁', icon: '🏠' }));
+    const toolsBlock = h('div', null, h('div', { class: 'home-sec' }, h('h3', null, '常用工具'), h('span', null, '想動手時，從這裡選一個')), coreTiles, moreTiles);
+    const mapBlock = h('div', null, st.done ? h('div', { class: 'radarbox' }, radarSvg(domainAvg(st), DOMAINS.map((x) => x.short), DOMAINS.map((x) => x.stroke))) : null, h('div', { class: 'home-sec' }, h('h3', null, '技能地圖'), h('span', null, '六大領域，一格一格點亮')), maps);
+    const body = st.done
+      ? h('div', null, guideEl || top, dailyPuzzle(), toolsBlock, mapBlock)
+      : h('div', null, guideEl || top, h('details', { class: 'lessonbox', style: 'margin-top:12px' }, h('summary', null, '🔍 想先逛逛其他工具或技能地圖？'), h('div', { class: 'body' }, toolsBlock, mapBlock)));
+    $app.replaceChildren(shell(body, { rail: !!st.done, title: '首頁', icon: '🏠' }));
     if (VX.guide && VX.guide.maybeTour) VX.guide.maybeTour();
   }
 
@@ -1195,7 +1217,7 @@
     if (session && !(a === 'practice' || a === 'placement')) session = null;
     if (a === 'parent') { if (user.role !== 'parent' && user.role !== 'coach') { location.hash = '#/'; return; } return viewParent(b ? parseInt(b, 10) : 0); }
     if (user.role === 'coach' && a !== 'me' && a !== 'resources' && a !== 'review' && a !== 'about') { location.hash = '#/parent'; return; }
-    if (user.role === 'parent' && a !== 'me' && a !== 'guide' && a !== 'start' && a !== 'resources' && a !== 'review' && a !== 'about' && !(a === 'build' && (b === 'parts' || b === 'lessons'))) { location.hash = '#/parent'; return; }
+    if (user.role === 'parent' && a !== 'me' && a !== 'guide' && a !== 'start' && a !== 'resources' && a !== 'review' && a !== 'about' && !(a === 'build' && (b === 'parts' || b === 'lessons' || b === 'course' || b === 'official'))) { location.hash = '#/parent'; return; }
     if (a === 'placement') { if (!session) startPlacement(); return; }
     if (a === 'practice') {
       const cnt = c ? parseInt(c, 10) : 0;

@@ -512,7 +512,8 @@
         h('div', { class: 'sub', style: 'margin-bottom:6px;font-weight:700' }, '🏆 完成今日課表可以獲得／提升的技能：'),
         h('div', { class: 'plan-chips' }, skillGainChips(sum, st))));
 
-    // 3. 焦點步驟（進行中）或 完成慶祝卡
+    const markActive = () => { try { sessionStorage.setItem('vx_plan_active', '1'); } catch (e) { /* ignore */ } };
+    const goBtnActive = (g, cls) => { const el = goBtn(g, cls); el.addEventListener('click', markActive); return el; };
     let focusBox;
     if (sum.allDone) {
       focusBox = h('div', { class: 'panel plan-donebox center' },
@@ -536,8 +537,8 @@
         h('p', { style: 'margin:4px 0 8px' }, nx.why),
         nx.subNote ? h('div', { class: 'sub', style: 'margin-bottom:8px' }, '💡 ' + nx.subNote) : null,
         h('div', { class: 'row gap', style: 'flex-wrap:wrap;margin-top:10px' },
-          goBtn(nx.go, 'btn primary'),
-          nx.lesson ? h('a', { class: 'btn', href: nx.lesson }, '📖 先看重點課文') : null,
+          goBtnActive(nx.go, 'btn primary'),
+          nx.lesson ? h('a', { class: 'btn', href: nx.lesson, onclick: markActive }, '📖 先看重點課文') : null,
           h('button', { type: 'button', class: 'btn green', onclick: () => markStep(nx.id, true) }, '✔ 我完成了，換下一步'),
           h('button', { type: 'button', class: 'btn ghost sm', onclick: () => skipStep(nx.id, true) }, '先略過這站')));
     }
@@ -565,8 +566,8 @@
             h('div', { class: 'row', style: 'gap:6px;margin:0' }, h('span', { class: 'tag' }, T('約 {n} 分鐘', { n: it.mins })), stBadge)),
           h('div', { class: 'sub', style: 'margin:4px 0 6px' }, it.why),
           h('div', { class: 'row gap', style: 'margin:4px 0 0;flex-wrap:wrap' },
-            !it.done && !it.skipped ? goBtn(it.go, 'btn ' + (isCur ? 'primary vx-next-pulse ' : '') + 'sm') : null,
-            !it.done && !it.skipped && it.lesson ? h('a', { class: 'btn sm', href: it.lesson }, '📖 看課文') : null,
+            !it.done && !it.skipped ? goBtnActive(it.go, 'btn ' + (isCur ? 'primary vx-next-pulse ' : '') + 'sm') : null,
+            !it.done && !it.skipped && it.lesson ? h('a', { class: 'btn sm', href: it.lesson, onclick: markActive }, '📖 看課文') : null,
             !it.done && !it.skipped ? h('button', { type: 'button', class: 'btn ghost sm', onclick: () => markStep(it.id, true) }, '✔ 標記完成') : null,
             it.done && plan.done && plan.done[it.id] ? h('button', { type: 'button', class: 'btn ghost sm', onclick: () => markStep(it.id, false) }, '取消完成') : null,
             it.skipped ? h('button', { type: 'button', class: 'btn ghost sm', onclick: () => skipStep(it.id, false) }, '恢復這站') : null))));
@@ -579,14 +580,17 @@
     VX.app.replaceChildren(VX.shell(h('div', { class: 'plan-page' }, timeCard, overview, focusBox, listCard), { title: '今日學習課表', icon: '📅' }));
   }
 
-  /* ---------- 跨頁浮動課表導引條（讓孩子照流程走不迷路）---------- */
+  /* ---------- 跨頁浮動課表導引條（僅在從課表點進任務時顯示，避免平時佔用頂部空間）---------- */
   VX.guide.planBar = function (curRoute) {
     const st = VX.st, user = VX.user;
     if (!st || !user || user.role !== 'learner' || !st.done) return null;
     if (!curRoute || curRoute === 'plan' || curRoute === 'login' || curRoute === 'placement' || curRoute === 'about' || curRoute === 'me') return null;
-    let hidden = false;
-    try { hidden = sessionStorage.getItem('vx_planbar_hide') === todayStr(); } catch (e) { /* ignore */ }
-    if (hidden) return null;
+    let active = false, hidden = false;
+    try {
+      active = sessionStorage.getItem('vx_plan_active') === '1';
+      hidden = sessionStorage.getItem('vx_planbar_hide') === todayStr();
+    } catch (e) { /* ignore */ }
+    if (!active || hidden) return null;
     const plan = getDailyPlan(st);
     const sum = summarizePlan(st, plan);
     if (sum.allDone) return null;
@@ -617,41 +621,46 @@
       return wrap;
     }
     const p = VX.guide.plan(st), t = p.today, sum = t.summary;
-    // 今日自動學習課表摘要卡
+    const markActive = () => { try { sessionStorage.setItem('vx_plan_active', '1'); } catch (e) { /* ignore */ } };
+    const nx = sum.nextStep;
+    // 今日自動學習課表摘要卡（首頁只留單一焦點：下一步該做什麼）
     wrap.append(h('div', { class: 'panel todaycard' },
       h('div', { class: 'row', style: 'justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap' },
         h('div', null,
           h('h2', { style: 'margin:0' }, T('📅 今日學習課表（約 {n} 分鐘）', { n: sum.totalMin }), streakOf(st) ? h('span', { class: 'tag', style: 'margin-left:8px;background:#ffe9d6;color:#c2410c' }, '🔥 連續 ' + streakOf(st) + ' 天') : null),
-          h('div', { class: 'sub' }, '嗨，' + (user.display || user.name) + '！系統已依你的進度自動排好今日步驟，也能自由切換 15／30／45／60 分鐘。')),
-        h('div', { class: 'big2' }, t.doneN + ' / ' + t.tasks.length)),
+          h('div', { class: 'sub' }, '嗨，' + (user.display || user.name) + '！照著下面這一步做就好，不用自己找功能。')),
+        h('div', { class: 'big2' }, sum.doneN + ' / ' + sum.totalN)),
       bar(sum.totalN ? sum.doneN / sum.totalN : 0),
       sum.gainSkills.length ? h('div', { class: 'plan-chips', style: 'margin:8px 0' }, skillGainChips(sum, st)) : null,
-      t.tasks.map((k, i) => {
-        const isFirstUndone = !k.done && t.tasks.findIndex((x) => !x.done) === i;
-        return h('div', { class: 'task' + (k.done ? ' done' : '') + (isFirstUndone ? ' vx-step-now' : '') },
-          h('div', { class: 'tn' }, k.done ? '✅' : k.icon),
-          h('div', { class: 'tb' }, h('b', null, (i + 1) + '. ' + k.t), h('span', { class: 'tag' }, k.time), isFirstUndone ? h('span', { class: 'vx-now-tag' }, '👈 現在做這步') : null, h('div', { class: 'sub', style: 'margin:2px 0 6px' }, k.detail)),
-          h('div', null, k.done ? h('span', { class: 'tag done' }, '今天完成了') : goBtn(k.go, 'btn primary sm' + (isFirstUndone ? ' vx-next-pulse' : ''))));
-      }),
+      (!sum.allDone && nx) ? h('div', { class: 'task vx-step-now', style: 'margin-top:8px' },
+        h('div', { class: 'tn' }, nx.icon),
+        h('div', { class: 'tb' }, h('b', null, nx.title), h('span', { class: 'tag' }, T('約 {n} 分鐘', { n: nx.mins })), h('span', { class: 'vx-now-tag' }, '👈 現在做這步'), h('div', { class: 'sub', style: 'margin:2px 0 6px' }, nx.why)),
+        h('div', null, (() => { const b = goBtn(nx.go, 'btn primary vx-next-pulse'); b.addEventListener('click', markActive); return b; })()))
+        : h('div', { class: 'callout', style: 'margin-top:8px' }, '🎉 今天的課表都完成了！想多練隨時可以加碼。'),
       h('div', { class: 'row gap', style: 'margin-top:10px;flex-wrap:wrap' },
-        h('a', { class: 'btn primary', href: '#/plan' }, sum.allDone ? '🎉 看今日成果／加練 15 分鐘' : '📅 開啟課表一步步學習 ▶'),
-        h('a', { class: 'btn sm', href: '#/guide' }, '🧭 網站使用教學'),
-        h('span', { class: 'sub', style: 'align-self:center' }, sum.allDone ? '今天的課表都完成了！想多練隨時可以加碼。' : '想換 15／30／45／60 分鐘課表，點左邊就能調整。'))));
-    // 起步任務
+        h('a', { class: 'btn sm' + (sum.allDone ? ' primary' : ''), href: '#/plan' }, sum.allDone ? '🎉 看今日成果／加練 15 分鐘' : '📋 看完整課表／換 15～60 分鐘'),
+        h('a', { class: 'btn ghost sm', href: '#/guide' }, '🧭 網站使用教學'))));
+    // 起步任務（預設收合，避免佔滿首頁）
     if (p.start.next) {
-      const nx = p.start.next;
-      wrap.append(h('div', { class: 'panel' }, h('div', { class: 'row', style: 'justify-content:space-between;gap:8px' }, h('h3', { style: 'margin:0' }, '🚀 起步任務 ' + p.start.done + ' / ' + p.start.total), h('a', { href: '#/start' }, '看全部步驟 ›')), bar(p.start.done / p.start.total),
-        h('div', { class: 'sub', style: 'margin-top:8px' }, '下一步：', h('b', null, nx.t), '（' + nx.time + '）　' + nx.why), goBtn(nx.go, 'btn sm')));
+      const nxS = p.start.next;
+      wrap.append(h('details', { class: 'lessonbox' },
+        h('summary', null, '🚀 起步任務 ' + p.start.done + ' / ' + p.start.total + '（下一步：' + nxS.t + '）'),
+        h('div', { class: 'body' }, bar(p.start.done / p.start.total),
+          h('div', { class: 'sub', style: 'margin:8px 0' }, nxS.why),
+          h('div', { class: 'row gap' }, goBtn(nxS.go, 'btn primary sm'), h('a', { class: 'btn sm', href: '#/start' }, '看全部步驟 ›')))));
     }
-    // 成就徽章
+    // 成就徽章（預設收合）
     const earned = VX.badges ? (VX.badges.check(true), BADGES.filter((b) => st.badges && st.badges[b.id])) : [];
-    wrap.append(h('div', { class: 'panel' }, h('h3', { style: 'margin-top:0' }, '🏅 我的徽章 ' + earned.length + ' / ' + BADGES.length),
-      h('div', { class: 'badges' }, BADGES.map((b) => { const got = !!(st.badges && st.badges[b.id]); return h('div', { class: 'badge' + (got ? ' got' : ''), title: b.desc }, h('div', { class: 'bi' }, got ? b.icon : '🔒'), h('div', { class: 'bn' }, b.name), h('div', { class: 'bd' }, b.desc)); }))));
-    // 我在哪個階段
-    wrap.append(h('div', { class: 'panel' }, h('h3', { style: 'margin-top:0' }, '🧭 我現在在哪裡'),
-      STAGES.map((s) => { const a = stageAvg(st, s), cur = s === p.stage; return h('div', { class: 'stagerow' + (cur ? ' cur' : '') }, h('div', { class: 'row', style: 'justify-content:space-between' }, h('b', null, (cur ? '👉 ' : '') + s.name), h('span', { class: 'sub' }, Math.round(a * 100) + '%')), bar(a), cur ? h('div', { class: 'sub' }, '目標：' + s.goal) : null); }),
-      p.skills.length ? h('div', { class: 'sub', style: 'margin-top:8px' }, '接下來最值得練：', p.skills.map((x) => h('a', { class: 'pre', href: '#/practice/' + x.id }, x.name + '（' + Math.round(x.p * 100) + '%）'))) : null,
-      h('div', { class: 'row gap' }, h('a', { class: 'btn sm', href: '#/guide' }, '網站怎麼用'))));
+    wrap.append(h('details', { class: 'lessonbox' },
+      h('summary', null, '🏅 我的徽章 ' + earned.length + ' / ' + BADGES.length),
+      h('div', { class: 'body' },
+        h('div', { class: 'badges' }, BADGES.map((b) => { const got = !!(st.badges && st.badges[b.id]); return h('div', { class: 'badge' + (got ? ' got' : ''), title: b.desc }, h('div', { class: 'bi' }, got ? b.icon : '🔒'), h('div', { class: 'bn' }, b.name), h('div', { class: 'bd' }, b.desc)); })))));
+    // 我在哪個階段（預設收合）
+    wrap.append(h('details', { class: 'lessonbox' },
+      h('summary', null, '🧭 我現在在哪裡：' + p.stage.name),
+      h('div', { class: 'body' },
+        STAGES.map((s) => { const a = stageAvg(st, s), cur = s === p.stage; return h('div', { class: 'stagerow' + (cur ? ' cur' : '') }, h('div', { class: 'row', style: 'justify-content:space-between' }, h('b', null, (cur ? '👉 ' : '') + s.name), h('span', { class: 'sub' }, Math.round(a * 100) + '%')), bar(a), cur ? h('div', { class: 'sub' }, '目標：' + s.goal) : null); }),
+        p.skills.length ? h('div', { class: 'sub', style: 'margin-top:8px' }, '接下來最值得練：', p.skills.map((x) => h('a', { class: 'pre', href: '#/practice/' + x.id }, x.name + '（' + Math.round(x.p * 100) + '%）'))) : null)));
     return wrap;
   };
 

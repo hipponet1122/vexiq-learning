@@ -351,7 +351,7 @@
       return (hasM || hasC || hasP || (rec.note && rec.note.trim())) ? 'try' : 'idle';
     };
     const nav = h('div', { class: 'row gap', style: 'margin:0 0 12px;flex-wrap:wrap' },
-      [['', '🛠️ 動手組裝挑戰（' + BUILD_LABS.length + ' 關）'], ['parts', '🧩 零件與套件百科'], ['lessons', '📘 機構原理圖解']].filter(([k]) => k !== '' || (VX.user && VX.user.role === 'learner')).map(([k, n]) =>
+      [['', '🛠️ 動手組裝挑戰（' + BUILD_LABS.length + ' 關）'], ['course', '🧱 組裝學院'], ['official', '📚 官方組裝題庫'], ['parts', '🧩 零件與套件百科'], ['lessons', '📘 機構原理圖解']].filter(([k]) => k !== '' || (VX.user && VX.user.role === 'learner')).map(([k, n]) =>
         h('a', { class: 'btn sm' + (((a || '') === k || (a === 'lab' && k === '')) ? ' primary' : ''), href: '#/build' + (k ? '/' + k : '') }, n)));
 
     if (a === 'lessons') {
