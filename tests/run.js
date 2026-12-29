@@ -55,6 +55,48 @@ t('同樣程式、同樣場地，結果每次一樣（決定性）', () => {
   assert.deepStrictEqual([a.secs, a.dist, a.ok], [b.secs, b.dist, b.ok]);
 });
 
+group('模擬引擎：感測器');
+const record = (name, v) => ({ t: 'setvar', name, v });
+const drive = (mm) => ({ t: 'drive', dir: mm < 0 ? '反向' : '向前', v: String(Math.abs(mm)) });
+t('距離從車頭量到最近的牆，前進後讀值會縮短', () => {
+  const w = S.makeWorld(null); // 車心 x = 100，朝東，車頭 x = 190（毫米）
+  w.walls = [[800, 600, 200, 200], [400, 600, 200, 200]];
+  const dist = { e: 'sensor', k: 'dist' };
+  const { vars } = S.simulate([record('start', dist), drive(100), record('end', dist)], w).C;
+  assert.deepStrictEqual([vars.start, vars.end], [210, 110]);
+});
+t('找到物體：距離正好 1500 毫米時仍為否，再靠近才為是', () => {
+  const w = S.makeWorld(null);
+  w.cols = 10;
+  w.walls = [[1692, 600, 200, 200]]; // 起始距離 1502 毫米
+  const found = { e: 'found' };
+  const { vars } = S.simulate([
+    record('far', found), drive(2), record('edge', found), drive(2), record('near', found),
+  ], w).C;
+  assert.deepStrictEqual([vars.far, vars.edge, vars.near], [0, 0, 1]);
+});
+t('顏色依車心所在格判斷，進入及離開色塊都會更新', () => {
+  const w = S.makeWorld(null);
+  w.colors = [{ x: 300, y: 700, color: 'red' }];
+  const red = { e: 'color', color: 'red' };
+  const { vars } = S.simulate([
+    drive(99), record('before', red), drive(1), record('inside', red),
+    record('other', { e: 'color', color: 'blue' }), drive(200), record('outside', red),
+  ], w).C;
+  assert.deepStrictEqual([vars.before, vars.inside, vars.other, vars.outside], [0, 1, 0, 0]);
+});
+t('車頭撞牆會按下碰撞開關，倒退離開會放開，車尾撞牆不會按下', () => {
+  const w = S.makeWorld(null);
+  w.walls = [[400, 600, 200, 200]];
+  const bumper = { e: 'bumper' };
+  const { vars, hits } = S.simulate([
+    record('start', bumper), drive(300), record('front', bumper),
+    drive(-20), record('clear', bumper), drive(-300), record('rear', bumper),
+  ], w).C;
+  assert.strictEqual(hits, 2);
+  assert.deepStrictEqual([vars.start, vars.front, vars.clear, vars.rear], [0, 1, 0, 0]);
+});
+
 group('題目積木英文化');
 const en = VXEN.toEn;
 t('驅動／旋轉', () => { assert.strictEqual(en('驅動 [向前] 為 (200) [毫米]'), 'drive [forward] for (200) [mm]'); assert.strictEqual(en('旋轉 [正確的] 度 (90) 度'), 'turn [right] for (90) [degrees]'); assert.strictEqual(en('旋轉 [左邊] 度 (90) 度'), 'turn [left] for (90) [degrees]'); });
